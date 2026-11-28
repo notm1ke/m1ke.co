@@ -1,0 +1,29 @@
+import React, {SVGProps} from 'react';
+
+type IconProps = SVGProps<SVGSVGElement> & {
+	secondaryfill?: string;
+	strokewidth?: number;
+	title?: string;
+}
+
+function Panama({fill = 'currentColor', secondaryfill, title = 'badge 13', ...props}: IconProps) {
+	secondaryfill = secondaryfill || fill;
+
+	return (
+		<svg height="32" width="32" {...props} viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+	<title>{title}</title>
+	<g>
+		<path d="M5,4c-2.209,0-4,1.791-4,4v8h15V4H5Z" fill="#fff"/>
+		<path d="M31,8c0-2.209-1.791-4-4-4h-11v12h15V8Z" fill="#c92d25"/>
+		<path d="M5,28c-2.209,0-4-1.791-4-4v-8h15v12H5Z" fill="#081d53"/>
+		<path d="M31,24c0,2.209-1.791,4-4,4h-11v-12h15v8Z" fill="#fff"/>
+		<path d="M27,4H5c-2.209,0-4,1.791-4,4V24c0,2.209,1.791,4,4,4H27c2.209,0,4-1.791,4-4V8c0-2.209-1.791-4-4-4Zm3,20c0,1.654-1.346,3-3,3H5c-1.654,0-3-1.346-3-3V8c0-1.654,1.346-3,3-3H27c1.654,0,3,1.346,3,3V24Z" opacity=".15"/>
+		<path d="M27,5H5c-1.657,0-3,1.343-3,3v1c0-1.657,1.343-3,3-3H27c1.657,0,3,1.343,3,3v-1c0-1.657-1.343-3-3-3Z" fill="#fff" opacity=".2"/>
+		<path d="M8.812 6.671L7.986 9.214 5.312 9.214 7.476 10.786 6.649 13.329 8.812 11.757 10.976 13.329 10.149 10.786 12.312 9.214 9.639 9.214 8.812 6.671z" fill="#081d53"/>
+		<path d="M22.937 17.984L22.111 20.527 19.437 20.527 21.601 22.098 20.774 24.641 22.937 23.07 25.101 24.641 24.274 22.098 26.437 20.527 23.764 20.527 22.937 17.984z" fill="#c92d25"/>
+	</g>
+</svg>
+	);
+};
+
+export default Panama;

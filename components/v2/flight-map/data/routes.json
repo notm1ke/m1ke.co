@@ -1,0 +1,1595 @@
+{
+	"airports": {
+		"ATL": {
+			"lon": -84.44,
+			"lat": 33.64
+		},
+		"BDL": {
+			"lon": -72.68,
+			"lat": 41.93
+		},
+		"BOS": {
+			"lon": -71.02,
+			"lat": 42.37
+		},
+		"BUR": {
+			"lon": -118.35,
+			"lat": 34.2
+		},
+		"CLE": {
+			"lon": -81.84,
+			"lat": 41.41
+		},
+		"CLT": {
+			"lon": -80.94,
+			"lat": 35.22
+		},
+		"CUN": {
+			"lon": -86.88,
+			"lat": 21.04
+		},
+		"DCA": {
+			"lon": -77.04,
+			"lat": 38.85
+		},
+		"DEN": {
+			"lon": -104.67,
+			"lat": 39.85
+		},
+		"DFW": {
+			"lon": -97.04,
+			"lat": 32.9
+		},
+		"EWR": {
+			"lon": -74.18,
+			"lat": 40.69
+		},
+		"FLL": {
+			"lon": -80.14,
+			"lat": 26.07
+		},
+		"HVN": {
+			"lon": -72.89,
+			"lat": 41.27
+		},
+		"IAD": {
+			"lon": -77.45,
+			"lat": 38.95
+		},
+		"IAH": {
+			"lon": -95.34,
+			"lat": 29.98
+		},
+		"IST": {
+			"lon": 28.73,
+			"lat": 41.26
+		},
+		"JFK": {
+			"lon": -73.79,
+			"lat": 40.64
+		},
+		"LAX": {
+			"lon": -118.41,
+			"lat": 33.94
+		},
+		"LGA": {
+			"lon": -73.87,
+			"lat": 40.77
+		},
+		"LWO": {
+			"lon": 23.96,
+			"lat": 49.81
+		},
+		"MCO": {
+			"lon": -81.31,
+			"lat": 28.43
+		},
+		"MYR": {
+			"lon": -78.92,
+			"lat": 33.68
+		},
+		"NRT": {
+			"lon": 140.39,
+			"lat": 35.77
+		},
+		"OKC": {
+			"lon": -97.5961,
+			"lat": 35.3954
+		},
+		"ORD": {
+			"lon": -87.9,
+			"lat": 41.98
+		},
+		"PRN": {
+			"lon": 21.04,
+			"lat": 42.57
+		},
+		"PUJ": {
+			"lon": -68.36,
+			"lat": 18.57
+		},
+		"RIC": {
+			"lon": -77.32,
+			"lat": 37.51
+		},
+		"SAN": {
+			"lon": -117.2,
+			"lat": 32.73
+		},
+		"SFO": {
+			"lon": -122.39,
+			"lat": 37.62
+		},
+		"SJC": {
+			"lon": -121.9235,
+			"lat": 37.3642
+		},
+		"WAW": {
+			"lon": 20.97,
+			"lat": 52.17
+		},
+		"XNA": {
+			"lon": -94.3,
+			"lat": 36.28
+		},
+		"YUL": {
+			"lon": -73.75,
+			"lat": 45.46
+		},
+		"YYZ": {
+			"lon": -79.61,
+			"lat": 43.68
+		},
+		"ZRH": {
+			"lon": 8.55,
+			"lat": 47.46
+		}
+	},
+	"routes": [
+		{
+			"from": "DEN",
+			"to": "SFO",
+			"count": 15,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14502",
+					"km": 1577,
+					"minutes": 136
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14576",
+					"km": 1555,
+					"minutes": 144
+				},
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N17356",
+					"km": 1577,
+					"minutes": 139
+				},
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N27261",
+					"km": 1566,
+					"minutes": 135
+				},
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N17443",
+					"km": 1640,
+					"minutes": 121
+				},
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N37555",
+					"km": 1567,
+					"minutes": 129
+				},
+				{
+					"aircraft": "Boeing 757-200",
+					"tail": "N14106",
+					"km": 1649,
+					"minutes": 127
+				},
+				{
+					"aircraft": "Boeing 757-200",
+					"tail": "N14118",
+					"km": 1630,
+					"minutes": 119
+				},
+				{
+					"aircraft": "Boeing 757-200",
+					"tail": "N29124",
+					"km": 1636,
+					"minutes": 122
+				},
+				{
+					"aircraft": "Boeing 757-300",
+					"tail": "N74856",
+					"km": 2041,
+					"minutes": 148
+				},
+				{
+					"aircraft": "Boeing 757-300",
+					"tail": "N75853",
+					"km": 1641,
+					"minutes": 114
+				},
+				{
+					"aircraft": "Boeing 757-300",
+					"tail": "N77867",
+					"km": 1724,
+					"minutes": 132
+				},
+				{
+					"aircraft": "Boeing 777-200 ER",
+					"tail": "N215UA",
+					"km": 1825,
+					"minutes": 147
+				},
+				{
+					"aircraft": "Boeing 777-200 ER",
+					"tail": "N774UA",
+					"km": 1637,
+					"minutes": 111
+				},
+				{
+					"aircraft": "Boeing 777-200 ER",
+					"tail": "N776UA",
+					"km": 1716,
+					"minutes": 117
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "FLL",
+			"count": 11,
+			"flights": [
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N507NK",
+					"km": 1891,
+					"minutes": 160
+				},
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N508NK",
+					"km": 1891,
+					"minutes": 210
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 203
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 192
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 172
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 183
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 171
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1891,
+					"minutes": 181
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N615JB",
+					"km": 1988,
+					"minutes": 170
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N644JB",
+					"km": 1960,
+					"minutes": 148
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": null,
+					"km": 1891,
+					"minutes": 178
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "DEN",
+			"count": 10,
+			"flights": [
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N880UA",
+					"km": 2735,
+					"minutes": 182
+				},
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N465UA",
+					"km": 2739,
+					"minutes": 191
+				},
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N47505",
+					"km": 2738,
+					"minutes": 187
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N14231",
+					"km": 2745,
+					"minutes": 186
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N24212",
+					"km": 2765,
+					"minutes": 177
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N34282",
+					"km": 2738,
+					"minutes": 200
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N37252",
+					"km": 2749,
+					"minutes": 197
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N77539",
+					"km": 2745,
+					"minutes": 192
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N77542",
+					"km": 2775,
+					"minutes": 203
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N79541",
+					"km": 2731,
+					"minutes": 187
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "SFO",
+			"count": 8,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N946JL",
+					"km": 4475,
+					"minutes": 361
+				},
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N962JT",
+					"km": 4442,
+					"minutes": 370
+				},
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N976JT",
+					"km": 4473,
+					"minutes": 354
+				},
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N983JT",
+					"km": 4772,
+					"minutes": 386
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N2142J",
+					"km": 4453,
+					"minutes": 304
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N2157J",
+					"km": 4444,
+					"minutes": 363
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N502DX",
+					"km": 4542,
+					"minutes": 400
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N523DE",
+					"km": 4513,
+					"minutes": 344
+				}
+			]
+		},
+		{
+			"from": "DEN",
+			"to": "SJC",
+			"count": 6,
+			"flights": [
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N823UA",
+					"km": 1559,
+					"minutes": 123
+				},
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N876UA",
+					"km": 1678,
+					"minutes": 121
+				},
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N899UA",
+					"km": 1714,
+					"minutes": 133
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N17244",
+					"km": 1562,
+					"minutes": 118
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N76515",
+					"km": 1591,
+					"minutes": 151
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N77539",
+					"km": 1755,
+					"minutes": 135
+				}
+			]
+		},
+		{
+			"from": "IAD",
+			"to": "SFO",
+			"count": 6,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N37534",
+					"km": 3924,
+					"minutes": 302
+				},
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N47570",
+					"km": 3988,
+					"minutes": 304
+				},
+				{
+					"aircraft": "Boeing 737-900ER",
+					"tail": "N69829",
+					"km": 3995,
+					"minutes": 332
+				},
+				{
+					"aircraft": "Boeing 757-200",
+					"tail": "N17133",
+					"km": 4000,
+					"minutes": 282
+				},
+				{
+					"aircraft": "Boeing 787-8",
+					"tail": "N45905",
+					"km": 3986,
+					"minutes": 241
+				},
+				{
+					"aircraft": "Boeing 787-9",
+					"tail": "N29968",
+					"km": 4239,
+					"minutes": 311
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "BDL",
+			"count": 5,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N129DN",
+					"km": 1489,
+					"minutes": 107
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": null,
+					"km": 1382,
+					"minutes": 139
+				},
+				{
+					"aircraft": "Boeing 757",
+					"tail": null,
+					"km": 1382,
+					"minutes": 151
+				},
+				{
+					"aircraft": "Boeing 757",
+					"tail": null,
+					"km": 1382,
+					"minutes": 139
+				},
+				{
+					"aircraft": "McDonnell Douglas MD-88",
+					"tail": null,
+					"km": 1382,
+					"minutes": 179
+				}
+			]
+		},
+		{
+			"from": "ORD",
+			"to": "SFO",
+			"count": 5,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14529",
+					"km": 3137,
+					"minutes": 231
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14553",
+					"km": 3007,
+					"minutes": 237
+				},
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N24519",
+					"km": 3259,
+					"minutes": 269
+				},
+				{
+					"aircraft": "Boeing 757-300",
+					"tail": "N74856",
+					"km": 3147,
+					"minutes": 219
+				},
+				{
+					"aircraft": "Boeing 777-200 ER",
+					"tail": "N780UA",
+					"km": 3009,
+					"minutes": 266
+				}
+			]
+		},
+		{
+			"from": "JFK",
+			"to": "WAW",
+			"count": 4,
+			"flights": [
+				{
+					"aircraft": "Boeing 787-8",
+					"tail": "SP-LRA",
+					"km": 6848,
+					"minutes": 497
+				},
+				{
+					"aircraft": "Boeing 787-8",
+					"tail": "SP-LRC",
+					"km": 6848,
+					"minutes": 580
+				},
+				{
+					"aircraft": "Boeing 787-8",
+					"tail": "SP-LRD",
+					"km": 6848,
+					"minutes": 545
+				},
+				{
+					"aircraft": "Boeing 787-8",
+					"tail": "SP-LRF",
+					"km": 6848,
+					"minutes": 518
+				}
+			]
+		},
+		{
+			"from": "LWO",
+			"to": "WAW",
+			"count": 4,
+			"flights": [
+				{
+					"aircraft": "Embraer 195",
+					"tail": "SP-LIF",
+					"km": 336,
+					"minutes": 56
+				},
+				{
+					"aircraft": "Embraer 195",
+					"tail": "SP-LIN",
+					"km": 336,
+					"minutes": 50
+				},
+				{
+					"aircraft": "Embraer 195",
+					"tail": "SP-LIN",
+					"km": 336,
+					"minutes": 54
+				},
+				{
+					"aircraft": "Embraer 195",
+					"tail": "SP-LND",
+					"km": 336,
+					"minutes": 58
+				}
+			]
+		},
+		{
+			"from": "SAN",
+			"to": "SFO",
+			"count": 4,
+			"flights": [
+				{
+					"aircraft": "Airbus A320neo",
+					"tail": "N334FR",
+					"km": 742,
+					"minutes": 71
+				},
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N17599",
+					"km": 755,
+					"minutes": 62
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N33284",
+					"km": 839,
+					"minutes": 75
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N87513",
+					"km": 827,
+					"minutes": 74
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "IAD",
+			"count": 3,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N77571",
+					"km": 638,
+					"minutes": 59
+				},
+				{
+					"aircraft": "Boeing 737-700",
+					"tail": "N39728",
+					"km": 605,
+					"minutes": 55
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N54241",
+					"km": 521,
+					"minutes": 70
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "ORD",
+			"count": 3,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N16703",
+					"km": 1257,
+					"minutes": 119
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N77539",
+					"km": 1367,
+					"minutes": 118
+				},
+				{
+					"aircraft": "Boeing 737-900ER",
+					"tail": "N62884",
+					"km": 1326,
+					"minutes": 93
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "MCO",
+			"count": 3,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": null,
+					"km": 1691,
+					"minutes": 169
+				},
+				{
+					"aircraft": "Airbus A320neo",
+					"tail": "N926NK",
+					"km": 1818,
+					"minutes": 175
+				},
+				{
+					"aircraft": "Airbus A320neo",
+					"tail": "N966NK",
+					"km": 1798,
+					"minutes": 124
+				}
+			]
+		},
+		{
+			"from": "DEN",
+			"to": "LGA",
+			"count": 3,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N17300",
+					"km": 2748,
+					"minutes": 238
+				},
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N17358",
+					"km": 2788,
+					"minutes": 231
+				},
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N17358",
+					"km": 2695,
+					"minutes": 209
+				}
+			]
+		},
+		{
+			"from": "LAX",
+			"to": "SFO",
+			"count": 3,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 9",
+					"tail": "N966AK",
+					"km": 640,
+					"minutes": 55
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N373DA",
+					"km": 622,
+					"minutes": 59
+				},
+				{
+					"aircraft": "Boeing 757-200",
+					"tail": "N18112",
+					"km": 587,
+					"minutes": 53
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "PUJ",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "McDonnell Douglas MD-88",
+					"tail": null,
+					"km": 2314,
+					"minutes": 211
+				},
+				{
+					"aircraft": "McDonnell Douglas MD-88",
+					"tail": null,
+					"km": 2314,
+					"minutes": 219
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "CUN",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Boeing 757",
+					"tail": null,
+					"km": 1421,
+					"minutes": 179
+				},
+				{
+					"aircraft": "Boeing 757",
+					"tail": null,
+					"km": 1421,
+					"minutes": 162
+				}
+			]
+		},
+		{
+			"from": "CLE",
+			"to": "LGA",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N230FR",
+					"km": 761,
+					"minutes": 75
+				},
+				{
+					"aircraft": "Airbus A320neo",
+					"tail": "N324FR",
+					"km": 812,
+					"minutes": 78
+				}
+			]
+		},
+		{
+			"from": "DCA",
+			"to": "DEN",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14544",
+					"km": 2494,
+					"minutes": 207
+				},
+				{
+					"aircraft": "Boeing 757-300",
+					"tail": "N57869",
+					"km": 2477,
+					"minutes": 218
+				}
+			]
+		},
+		{
+			"from": "DCA",
+			"to": "LGA",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N766US",
+					"km": 407,
+					"minutes": 40
+				},
+				{
+					"aircraft": "Embraer 170",
+					"tail": "N878RW",
+					"km": 414,
+					"minutes": 43
+				}
+			]
+		},
+		{
+			"from": "DEN",
+			"to": "XNA",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N165SY",
+					"km": 1037,
+					"minutes": 88
+				},
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N205SY",
+					"km": 1027,
+					"minutes": 85
+				}
+			]
+		},
+		{
+			"from": "IAD",
+			"to": "RIC",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Bombardier CRJ700",
+					"tail": "N545GJ",
+					"km": 184,
+					"minutes": 24
+				},
+				{
+					"aircraft": "Bombardier CRJ700",
+					"tail": "N551GJ",
+					"km": 167,
+					"minutes": 24
+				}
+			]
+		},
+		{
+			"from": "IST",
+			"to": "PRN",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "TC-JVV",
+					"km": 680,
+					"minutes": 62
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "TC-JVY",
+					"km": 758,
+					"minutes": 75
+				}
+			]
+		},
+		{
+			"from": "LGA",
+			"to": "ORD",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N77520",
+					"km": 1252,
+					"minutes": 126
+				},
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N78511",
+					"km": 1336,
+					"minutes": 113
+				}
+			]
+		},
+		{
+			"from": "ORD",
+			"to": "RIC",
+			"count": 2,
+			"flights": [
+				{
+					"aircraft": "Bombardier CRJ700",
+					"tail": "N511GJ",
+					"km": 1133,
+					"minutes": 86
+				},
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N771YX",
+					"km": 1163,
+					"minutes": 109
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-900ER",
+					"tail": "N949DZ",
+					"km": 875,
+					"minutes": 68
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 767-300",
+					"tail": "N180DN",
+					"km": 3593,
+					"minutes": 258
+				}
+			]
+		},
+		{
+			"from": "ATL",
+			"to": "SJC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-900ER",
+					"tail": "N829DN",
+					"km": 3528,
+					"minutes": 237
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A220-300",
+					"tail": "N254BZ",
+					"km": 759,
+					"minutes": 73
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "DFW",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N196UW",
+					"km": 2550,
+					"minutes": 175
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "CLT",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N908NN",
+					"km": 1160,
+					"minutes": 89
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "MYR",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N605NK",
+					"km": 1165,
+					"minutes": 101
+				}
+			]
+		},
+		{
+			"from": "BDL",
+			"to": "JFK",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Bombardier CRJ200",
+					"tail": null,
+					"km": 171,
+					"minutes": 68
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "IST",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A350-900",
+					"tail": "TC-LGJ",
+					"km": 7821,
+					"minutes": 548
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N509JB",
+					"km": 884,
+					"minutes": 79
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "YYZ",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A220-300",
+					"tail": "C-GTZS",
+					"km": 790,
+					"minutes": 68
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "DCA",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 170",
+					"tail": "N875RW",
+					"km": 744,
+					"minutes": 65
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "ORD",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N24516",
+					"km": 1389,
+					"minutes": 146
+				}
+			]
+		},
+		{
+			"from": "BOS",
+			"to": "ZRH",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A330-300",
+					"tail": "HB-JHI",
+					"km": 6013,
+					"minutes": 424
+				}
+			]
+		},
+		{
+			"from": "BUR",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N114SY",
+					"km": 542,
+					"minutes": 51
+				}
+			]
+		},
+		{
+			"from": "CLT",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N198UW",
+					"km": 3712,
+					"minutes": 304
+				}
+			]
+		},
+		{
+			"from": "CLT",
+			"to": "JFK",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N342RX",
+					"km": 945,
+					"minutes": 81
+				}
+			]
+		},
+		{
+			"from": "CLT",
+			"to": "XNA",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N651AW",
+					"km": 1315,
+					"minutes": 98
+				}
+			]
+		},
+		{
+			"from": "CUN",
+			"to": "IAD",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N73251",
+					"km": 2185,
+					"minutes": 188
+				}
+			]
+		},
+		{
+			"from": "CUN",
+			"to": "ORD",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N37274",
+					"km": 2330,
+					"minutes": 229
+				}
+			]
+		},
+		{
+			"from": "DCA",
+			"to": "EWR",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Bombardier CRJ700",
+					"tail": "N506GJ",
+					"km": 409,
+					"minutes": 46
+				}
+			]
+		},
+		{
+			"from": "DCA",
+			"to": "XNA",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N240NN",
+					"km": 1594,
+					"minutes": 116
+				}
+			]
+		},
+		{
+			"from": "DEN",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737 MAX 8",
+					"tail": "N17317",
+					"km": 2427,
+					"minutes": 175
+				}
+			]
+		},
+		{
+			"from": "DEN",
+			"to": "ORD",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N14539",
+					"km": 1427,
+					"minutes": 145
+				}
+			]
+		},
+		{
+			"from": "DFW",
+			"to": "SJC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N862NN",
+					"km": 2366,
+					"minutes": 199
+				}
+			]
+		},
+		{
+			"from": "DFW",
+			"to": "FLL",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N126AN",
+					"km": 1900,
+					"minutes": 166
+				}
+			]
+		},
+		{
+			"from": "EWR",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 777-200 ER",
+					"tail": "N78002",
+					"km": 4118,
+					"minutes": 368
+				}
+			]
+		},
+		{
+			"from": "FLL",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N984JB",
+					"km": 4403,
+					"minutes": 295
+				}
+			]
+		},
+		{
+			"from": "HVN",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A220-300",
+					"tail": "N261BZ",
+					"km": 649,
+					"minutes": 66
+				}
+			]
+		},
+		{
+			"from": "IAH",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-900ER",
+					"tail": "N75433",
+					"km": 2831,
+					"minutes": 206
+				}
+			]
+		},
+		{
+			"from": "IAH",
+			"to": "RIC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N80343",
+					"km": 1934,
+					"minutes": 151
+				}
+			]
+		},
+		{
+			"from": "IST",
+			"to": "LAX",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 777-300 ER",
+					"tail": "TC-JJS",
+					"km": 11357,
+					"minutes": 793
+				}
+			]
+		},
+		{
+			"from": "JFK",
+			"to": "LAX",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321neo",
+					"tail": "N4077J",
+					"km": 4169,
+					"minutes": 269
+				}
+			]
+		},
+		{
+			"from": "JFK",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A321",
+					"tail": "N102NN",
+					"km": 4265,
+					"minutes": 266
+				}
+			]
+		},
+		{
+			"from": "LGA",
+			"to": "YUL",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175 E2",
+					"tail": "C-FEKI",
+					"km": 540,
+					"minutes": 53
+				}
+			]
+		},
+		{
+			"from": "LGA",
+			"to": "YYZ",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175 E2",
+					"tail": "C-FEKS",
+					"km": 643,
+					"minutes": 62
+				}
+			]
+		},
+		{
+			"from": "LGA",
+			"to": "XNA",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Embraer 175",
+					"tail": "N441YX",
+					"km": 1963,
+					"minutes": 166
+				}
+			]
+		},
+		{
+			"from": "NRT",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 777-300 ER",
+					"tail": "JA-793A",
+					"km": 8481,
+					"minutes": 491
+				}
+			]
+		},
+		{
+			"from": "NRT",
+			"to": "SAN",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 787-9",
+					"tail": "JA-881J",
+					"km": 9174,
+					"minutes": 700
+				}
+			]
+		},
+		{
+			"from": "NRT",
+			"to": "YUL",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 777-300 ER",
+					"tail": "C-FITW",
+					"km": 11314,
+					"minutes": 691
+				}
+			]
+		},
+		{
+			"from": "NRT",
+			"to": "YYZ",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 777-300 ER",
+					"tail": "C-FIUL",
+					"km": 10687,
+					"minutes": 745
+				}
+			]
+		},
+		{
+			"from": "OKC",
+			"to": "SFO",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A319",
+					"tail": "N804UA",
+					"km": 2451,
+					"minutes": 176
+				}
+			]
+		},
+		{
+			"from": "ORD",
+			"to": "SJC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Boeing 737-800",
+					"tail": "N24202",
+					"km": 3205,
+					"minutes": 223
+				}
+			]
+		},
+		{
+			"from": "SAN",
+			"to": "SJC",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A320",
+					"tail": "N622NK",
+					"km": 746,
+					"minutes": 60
+				}
+			]
+		},
+		{
+			"from": "SFO",
+			"to": "YYZ",
+			"count": 1,
+			"flights": [
+				{
+					"aircraft": "Airbus A220-300",
+					"tail": "C-GUPL",
+					"km": 3673,
+					"minutes": 260
+				}
+			]
+		}
+	]
+}
