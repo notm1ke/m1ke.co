@@ -7,7 +7,7 @@ const link =
 	"underline decoration-purple-300/40 underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200";
 
 /** Who this is, top left. Placeholder copy. `data-map-scrim` is what the map darkens behind. */
-export const Profile: React.FC<{ tweak?: boolean }> = ({ tweak }) => (
+export const Profile: React.FC = () => (
 	<div
 		data-map-scrim
 		className="pointer-events-none flex max-w-md flex-col gap-8 text-sm leading-relaxed text-gray-200 lowercase [text-shadow:0_0_14px_rgb(0_0_0/0.9)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
@@ -46,7 +46,7 @@ export const Profile: React.FC<{ tweak?: boolean }> = ({ tweak }) => (
 
 		<section>
 			<h2 className="mb-1 font-semibold text-white">past</h2>
-			<PastCompanies tweak={tweak} />
+			<PastCompanies />
 		</section>
 
 		<section>

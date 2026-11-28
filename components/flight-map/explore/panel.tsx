@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ChevronUp } from "lucide-react";
 import { animate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ScrollArea } from "~/components/v2/ui/scroll-area";
+import { ScrollArea } from "~/components/ui/scroll-area";
 import { ROUTES } from "../data";
 import { Flag } from "./flag";
 import {

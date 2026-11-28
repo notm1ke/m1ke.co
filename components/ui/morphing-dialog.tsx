@@ -27,12 +27,10 @@ const useMorphingDialog = () => {
 type MorphingDialogProps = {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	/** Modal traps focus and locks scroll; turn it off only when something outside (the tweak pane) must stay usable. */
-	modal?: boolean;
 	children: React.ReactNode;
 };
 
-const MorphingDialog = ({ open, onOpenChange, modal = true, children }: MorphingDialogProps) => {
+const MorphingDialog = ({ open, onOpenChange, children }: MorphingDialogProps) => {
 	const id = useId();
 
 	return (
@@ -40,7 +38,6 @@ const MorphingDialog = ({ open, onOpenChange, modal = true, children }: Morphing
 			{/* reduced motion keeps the fades and drops the movement */}
 			<MotionConfig reducedMotion="user" transition={SPRING}>
 				<DialogPrimitive.Root
-					modal={modal}
 					open={open}
 					onOpenChange={onOpenChange}
 				>
@@ -94,18 +91,12 @@ type MorphingDialogContentProps = {
 	className?: string;
 	/** Rendered in the dialog's portal; responsible for its own exit (see `DitherBackdrop`). */
 	backdrop: React.ReactNode;
-	/** Clicks, focus and Escape on anything matching this don't count as outside the dialog (the tweak pane). */
-	ignoreSelector?: string;
 	children: React.ReactNode;
 };
-
-const matches = (target: EventTarget | null, selector: string) =>
-	target instanceof Element && Boolean(target.closest(selector));
 
 const MorphingDialogContent = ({
 	className,
 	backdrop,
-	ignoreSelector = "[data-dialog-ignore]",
 	children,
 }: MorphingDialogContentProps) => {
 	const { open, layoutId } = useMorphingDialog();
@@ -128,13 +119,6 @@ const MorphingDialogContent = ({
 							onOpenAutoFocus={(event) => {
 								event.preventDefault();
 								(event.currentTarget as HTMLElement | null)?.focus({ preventScroll: true });
-							}}
-							onInteractOutside={(event) => {
-								if (matches(event.target, ignoreSelector)) event.preventDefault();
-							}}
-							onEscapeKeyDown={(event) => {
-								// Escape while typing in the pane shouldn't close the dialog behind it
-								if (matches(event.target, ignoreSelector)) event.preventDefault();
 							}}
 						>
 							<motion.div

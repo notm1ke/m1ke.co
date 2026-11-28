@@ -3,12 +3,10 @@ import LocalFont from "next/font/local";
 
 import { css } from "~/util";
 import type { Metadata } from "next";
-import { Footer } from "~/components/footer";
 import { OpenPanelComponent } from "@openpanel/nextjs";
 import { Open_Sans, Roboto_Mono } from "next/font/google";
 import { ThemeProvider } from "~/components/ui/theme-provider";
 import { GeistPixelCircle, GeistPixelLine, GeistPixelSquare } from "geist/font/pixel";
-import { SectionControlsProvider } from "~/components/section/context";
 
 import "~/styles/globals.css";
 
@@ -56,12 +54,9 @@ export default function RootLayout({
 				)}
 			>
 				<ThemeProvider attribute="class" defaultTheme="dark">
-					<SectionControlsProvider>
-						<div className="relative flex min-h-screen flex-col font-mono bg-black">
-							<div className="flex-1">{children}</div>
-							<Footer />
-						</div>
-					</SectionControlsProvider>
+					<div className="relative flex min-h-screen flex-col font-mono bg-black">
+						<div className="flex-1">{children}</div>
+					</div>
 					<OpenPanelComponent
 						apiUrl="/api/op"
 						cdnUrl={process.env.NEXT_PUBLIC_OPENPANEL_CDN_URL!}

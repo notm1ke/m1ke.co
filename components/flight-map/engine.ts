@@ -29,7 +29,7 @@ export interface MapInteraction {
 	drawUnderlay(ctx: CanvasRenderingContext2D, layout: Layout): void;
 }
 
-/** Draws the map onto a canvas; knows nothing about React. `params` is mutated by the tweak pane, and `invalidate()` makes the next frame rebuild. */
+/** Draws the map onto a canvas; knows nothing about React. `invalidate()` makes the next frame rebuild. */
 export class MapEngine {
 	readonly pointer = createPointer();
 

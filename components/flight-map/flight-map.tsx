@@ -5,7 +5,6 @@ import { MapEngine } from "./engine";
 import { DEFAULT_PARAMS, type MapParams } from "./params";
 
 export type FlightMapProps = {
-	tweak?: boolean;
 	/** draw the dither on the GPU (WebGL 2); `false` forces the CPU version */
 	gpu?: boolean;
 	/** mouse interaction: hover and click the map, drag to pan, scroll to zoom (fine pointers on a wide screen only) */
@@ -16,7 +15,6 @@ export type FlightMapProps = {
 
 /** The world as a background that planes fly across along `data/routes.json`. It fills its parent, takes no pointer events itself, and listens to the cursor on the whole window. */
 export const FlightMap: React.FC<FlightMapProps> = ({
-	tweak = false,
 	explore = false,
 	gpu = true,
 	scrimSelector = "[data-map-scrim]",
@@ -47,12 +45,6 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 		const pause = () => {
 			cancelAnimationFrame(frame);
 			frame = 0;
-		};
-
-		// when nothing is animating, a change has to draw itself
-		const refresh = () => {
-			engine.invalidate();
-			if (engine.isFrozen) engine.render();
 		};
 
 		const resize = () => {
@@ -113,7 +105,6 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 		document.documentElement.addEventListener("pointerleave", leave);
 
 		let disposed = false;
-		let unmountTweaks: (() => void) | undefined;
 		let unmountExplore: (() => void) | undefined;
 
 		if (explore) {
@@ -125,20 +116,9 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 			});
 		}
 
-		if (tweak) {
-			const extend = explore ? import("./explore/tweaks").then((m) => m.mountExploreTweaks) : Promise.resolve(undefined);
-			Promise.all([import("./tweaks"), extend])
-				.then(([{ mountTweaks }, add]) => mountTweaks(paramsRef.current, refresh, add))
-				.then((dispose) => {
-					if (disposed) dispose();
-					else unmountTweaks = dispose;
-				});
-		}
-
 		return () => {
 			disposed = true;
 			unmountExplore?.();
-			unmountTweaks?.();
 			pause();
 			observer.disconnect();
 			scrimObserver.disconnect();
@@ -149,7 +129,7 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 			engine.dispose();
 			engineRef.current = null;
 		};
-	}, [tweak, explore, gpu, scrimSelector]);
+	}, [explore, gpu, scrimSelector]);
 
 	return (
 		<div

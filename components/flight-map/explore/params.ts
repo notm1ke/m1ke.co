@@ -1,4 +1,4 @@
-/** Settings for the map's mouse interaction. Separate from the map's params so the map's "reset" and "copy params" don't touch them. */
+/** Settings for the map's mouse interaction. */
 export type ExploreParams = {
 	/** how dense a hovered or focused country is lit, 0 to 1 */
 	highlight: number;

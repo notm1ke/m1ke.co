@@ -84,7 +84,7 @@ const CompanyCard: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 };
 
 /** One company in the list: hover for the quick card, click for the dialog, which grows out of the name. The card steps aside while it's open. */
-const PastCompany: React.FC<{ entry: ExperienceEntry; tweak?: boolean }> = ({ entry, tweak }) => {
+const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	const [hoverOpen, setHoverOpen] = useState(false);
 	const [dialogOpen, setDialogOpen] = useState(false);
 	// A press on the name means the dialog is about to open. Radix treats the press as a click outside the card and starts
@@ -94,8 +94,6 @@ const PastCompany: React.FC<{ entry: ExperienceEntry; tweak?: boolean }> = ({ en
 
 	return (
 		<MorphingDialog
-			// With the tweak pane up the dialog isn't modal, or it would trap focus and keep the pane from being used
-			modal={!tweak}
 			open={dialogOpen}
 			onOpenChange={(next) => {
 				setDialogOpen(next);
@@ -153,11 +151,11 @@ const PastCompany: React.FC<{ entry: ExperienceEntry; tweak?: boolean }> = ({ en
 };
 
 /** Where I've worked, as a comma-separated list: hover for a quick card, click for the full story. A tap opens the dialog on touch. */
-export const PastCompanies: React.FC<{ tweak?: boolean }> = ({ tweak }) => (
+export const PastCompanies: React.FC = () => (
 	<p>
 		{PAST.map((entry, i) => (
 			<Fragment key={entry.company}>
-				<PastCompany entry={entry} tweak={tweak} />
+				<PastCompany entry={entry} />
 				{i < PAST.length - 1 && ", "}
 			</Fragment>
 		))}

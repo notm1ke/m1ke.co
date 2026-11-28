@@ -1,7 +1,4 @@
-/**
- * Settings for the company dialog's backdrop. A shared object outside React, because the dialog and the tweak pane are in
- * different parts of the tree: the pane edits it and calls `notifyBackdrop()`, and the backdrop re-reads it.
- */
+/** Settings for the company dialog's backdrop. */
 export type BackdropParams = {
 	color: string;
 	alpha: number;
@@ -25,7 +22,7 @@ export type BackdropParams = {
 	blur: number;
 };
 
-export const DEFAULT_BACKDROP: BackdropParams = {
+export const backdropParams: BackdropParams = {
 	color: "#4f476b",
 	alpha: 0.5,
 	density: 0.43,
@@ -41,28 +38,4 @@ export const DEFAULT_BACKDROP: BackdropParams = {
 
 	dim: 0.14,
 	blur: 3.5,
-};
-
-export const backdropParams: BackdropParams = { ...DEFAULT_BACKDROP };
-
-let version = 0;
-const listeners = new Set<() => void>();
-
-export const subscribeBackdrop = (listener: () => void) => {
-	listeners.add(listener);
-	return () => {
-		listeners.delete(listener);
-	};
-};
-
-export const getBackdropVersion = () => version;
-
-export const notifyBackdrop = () => {
-	version++;
-	listeners.forEach((listener) => listener());
-};
-
-export const resetBackdrop = () => {
-	Object.assign(backdropParams, DEFAULT_BACKDROP);
-	notifyBackdrop();
 };

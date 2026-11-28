@@ -1,11 +1,11 @@
 "use client";
 
 import { animate, motion, usePresence, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import { hexToRgb } from "../flight-map/color";
 import { bayerMatrix } from "../flight-map/layers/dither";
 import { buildNoise, NOISE_SIZE } from "../flight-map/layers/tone";
-import { backdropParams, getBackdropVersion, subscribeBackdrop } from "./store";
+import { backdropParams as params } from "./store";
 
 let sharedNoise: Float32Array | null = null;
 
@@ -16,8 +16,6 @@ let sharedNoise: Float32Array | null = null;
  * sweeping across the page (`revealSpread`).
  */
 export const DitherBackdrop: React.FC = () => {
-	const version = useSyncExternalStore(subscribeBackdrop, getBackdropVersion, getBackdropVersion);
-	const params = backdropParams;
 	const reduceMotion = useReducedMotion();
 	const [isPresent, safeToRemove] = usePresence();
 
@@ -113,9 +111,7 @@ export const DitherBackdrop: React.FC = () => {
 			window.removeEventListener("resize", onResize);
 			draw.current = null;
 		};
-		// `version` is the signal that a setting changed; the settings themselves are read off the shared object
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [version]);
+	}, []);
 
 	// The reveal: progress runs up on open and down on close, which stays mounted (`usePresence`) until the dither has broken down.
 	useEffect(() => {

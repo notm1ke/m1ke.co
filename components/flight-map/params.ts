@@ -1,4 +1,4 @@
-/** Everything the map can be tuned with: one flat object, so tweakpane binds straight to it and "copy params" dumps it as JSON to paste back as defaults. */
+/** Everything the map can be tuned with: one flat object. */
 export type MapParams = {
 	// view: the world is fitted to cover the box, then zoomed and re-centered
 	zoom: number;

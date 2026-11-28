@@ -79,7 +79,7 @@ export class Camera {
 		const perDegree = scale * RAD;
 		const west = -180 - this.wrapMargin + (frame.width / 2 - frame.freeLeft) / perDegree;
 		const east = 180 + this.wrapMargin - frame.width / 2 / perDegree;
-		// the default view is always allowed, whatever it is (the tweak pane can move it)
+		// the default view is always allowed, whatever it is
 		const lowLon = Math.min(west, frame.home.lon);
 		const highLon = Math.max(east, frame.home.lon);
 
@@ -125,7 +125,7 @@ export class Camera {
 
 	/** Eases toward the target; returns whether it's still moving. `rate` is per second; no `dt` snaps. */
 	update(frame: Frame, dt: number, rate: number, snap: boolean) {
-		// the default can change under it (the tweak pane), and it follows when it's at the default view
+		// the default can change under it, and it follows when it's at the default view
 		this.constrain(this.target, frame);
 
 		const t = snap ? 1 : 1 - Math.exp(-dt * rate);
