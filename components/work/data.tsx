@@ -144,19 +144,4 @@ export const WorkExperience: ExperienceEntry[] = [
 			},
 		],
 	},
-	{
-		company: "EyesUp",
-		orgKey: "eyesup",
-		image: "/logos/rosc.png",
-		positions: [
-			{
-				title: "Software Engineer",
-				type: "Contract",
-				description: "Oversaw development team operations and infrastructure planning, as well as used TypeScript and Firebase, to create a scalable cloud backend to ingest mobile application data. Assisted with the creation of a responsive mobile application using React Native. Communicated with Epic to implement secure integration with patient charting services.",
-				start: "2020-12-01",
-				end: "2021-08-01",
-				location: "New York, NY",
-			},
-		],
-	},
 ];

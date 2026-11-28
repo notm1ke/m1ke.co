@@ -17,14 +17,12 @@ import { BLURBS } from "./work-content";
 import { featuredProjectsOf, linkable, PAST, rolesOf, spanOf } from "./work-helpers";
 import type { ExperienceEntry } from "~/components/work/data";
 
-// `lowercase` is explicit: the css reset gives buttons `text-transform: none`, so they don't inherit the page's
 const link =
 	"cursor-pointer lowercase underline decoration-purple-300/40 decoration-dotted underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200 focus-visible:text-purple-200 focus-visible:outline-none";
 
 const projectLink =
 	"underline decoration-purple-300/40 decoration-dotted underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200 focus-visible:text-purple-200 focus-visible:outline-none";
 
-/** What a company's hover card says: who, what role and when, what it was in a sentence, and where to look. */
 const CompanyCard: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	const blurb = BLURBS[entry.orgKey ?? ""];
 	const { shown, internal } = featuredProjectsOf(entry);
@@ -83,7 +81,6 @@ const CompanyCard: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	);
 };
 
-/** One company in the list: hover for the quick card, click for the dialog, which grows out of the name. The card steps aside while it's open. */
 const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	const [hoverOpen, setHoverOpen] = useState(false);
 	const [dialogOpen, setDialogOpen] = useState(false);
@@ -122,15 +119,12 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 					>{entry.company}</MorphingDialogTrigger>
 				</HoverCardTrigger>
 
-				{/* in the body, so it's above the page and doesn't inherit its lowercase text and glow */}
 				<HoverCardPortal>
 					<HoverCardContent
 						side="bottom"
 						align="start"
 						sideOffset={10}
 						collisionPadding={16}
-						// The dialog grows out of the name, which drags the card's anchor with it, so the card would slide
-						// along as it fades. Instead it leaves at once, from the press that opens the dialog.
 						instantExit={dialogOpen || pressing}
 						className="z-50 w-80 rounded-lg border border-purple-400/25 bg-black/90 p-4 font-mono text-gray-200 shadow-xl shadow-black/60 backdrop-blur-md"
 					>
@@ -150,7 +144,6 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	);
 };
 
-/** Where I've worked, as a comma-separated list: hover for a quick card, click for the full story. A tap opens the dialog on touch. */
 export const PastCompanies: React.FC = () => (
 	<p>
 		{PAST.map((entry, i) => (

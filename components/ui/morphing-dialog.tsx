@@ -6,12 +6,6 @@ import { X } from "lucide-react";
 import { createContext, forwardRef, useContext, useId, useLayoutEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig, type HTMLMotionProps, type Transition } from "motion/react";
 
-/**
- * A dialog that opens out of its trigger: the trigger and the box share a `layoutId`, so motion morphs one into the other.
- * Radix handles focus, Escape, outside clicks and scroll lock; its content is `forceMount`ed and `AnimatePresence`
- * decides when it leaves, so the exit plays.
- */
-
 const SPRING: Transition = { type: "spring", stiffness: 300, damping: 32, mass: 0.9 };
 
 type MorphingDialogContextValue = { open: boolean; layoutId: string };
@@ -48,7 +42,6 @@ const MorphingDialog = ({ open, onOpenChange, children }: MorphingDialogProps) =
 	);
 };
 
-/** The thing that opens it. Forwards everything it's given, so it can sit inside another trigger (a hover card's). */
 const MorphingDialogTrigger = forwardRef<HTMLButtonElement, HTMLMotionProps<"button">>(
 	function MorphingDialogTrigger({ style, ...props }, ref) {
 		const { layoutId, open } = useMorphingDialog();

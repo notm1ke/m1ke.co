@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { ExperienceEntry } from "~/components/work/data";
 
-/** A company's logo as a small glyph, tinted like the profile photo so brand colors don't fight the purple page. */
 export const CompanyLogo: React.FC<{ entry: Pick<ExperienceEntry, "image" | "company">; size?: number }> = ({
 	entry,
 	size = 20,

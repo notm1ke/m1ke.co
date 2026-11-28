@@ -10,10 +10,6 @@ import { isIrregularEmployment, type ExperienceEntry, type ExperiencePosition } 
 const link =
 	"underline decoration-purple-300/40 decoration-dotted underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200 focus-visible:text-purple-200 focus-visible:outline-none";
 
-/**
- * The timeline: a 1px line with a dot at each role, centered on the first line of the role's text (`DOT_CENTER` down from
- * its row). A dot's left edge is the line's center less half the dot, measured back from the content's start (the list's 1.25rem padding).
- */
 const DOT_SIZE = 6;
 const DOT_CENTER = 10;
 
@@ -34,22 +30,16 @@ const Description: React.FC<{ value: ExperiencePosition["description"] }> = ({ v
 	return <div className="mt-2 text-gray-400">{value}</div>;
 };
 
-/** The long version of a company's card: every role as a timeline, what it involved, and its projects. Scrolls. */
 export const CompanyDialogBody: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	const positions = newestFirst(entry.positions);
 	const blurb = BLURBS[entry.orgKey ?? ""];
 
 	return (
 		<>
-			{/*
-			  One bounded region owns the scrolling, header included. The bound is on the scroll area and its viewport inherits it:
-			  a percentage height can't resolve inside a box that only has a max-height. 2rem is the dialog's margin; 75dvh caps it on tall screens.
-			*/}
 			<ScrollArea
 				className="shrink-0"
 				style={{ maxHeight: "min(75dvh, calc(100dvh - 2rem))" }}
 				viewportClassName="max-h-[inherit] overscroll-none"
-				// only fade the bottom edge: the top one would wash out the sticky header
 				maskClassName="before:hidden after:from-black"
 			>
 			<header className="sticky top-0 z-10 border-b border-purple-400/15 bg-black p-5 pr-12">

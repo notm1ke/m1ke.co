@@ -6,12 +6,6 @@ import { createContext, forwardRef, useCallback, useContext, useEffect, useRef, 
 import { css } from "~/util";
 import { useTouchPrimary } from "./use-touch-primary";
 
-/**
- * Borrowed from skywatch (apps/web/components/ui/scroll-area.tsx): fades the top and bottom edges where there's more to
- * scroll to, and uses the browser's own scrolling on touch screens. Changes: `css` for `cn`, a purple scrollbar, vertical
- * only. Give it a bounded height.
- */
-
 const ScrollAreaContext = createContext<boolean>(false);
 
 type Mask = { top: boolean; bottom: boolean };

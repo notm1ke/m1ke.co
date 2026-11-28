@@ -5,12 +5,6 @@ import * as HoverCardPrimitive from "@radix-ui/react-hover-card";
 import { createContext, useContext } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
 
-/**
- * After animate-ui's HoverCard / PreviewLinkCard (https://github.com/imskyleen/animate-ui), without the link preview. It's
- * Radix's HoverCard with the content in `AnimatePresence`: the content is `forceMount`ed so the animation decides when it
- * leaves, and it scales from the anchor point (a Radix CSS variable).
- */
-
 const OpenContext = createContext(false);
 
 const POP: Transition = { type: "spring", stiffness: 400, damping: 29 };

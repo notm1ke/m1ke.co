@@ -1,12 +1,12 @@
 import { AIRPORTS } from "./data";
-import { createLayout, fitScale, forEachWorldCopy, mercatorY, type Layout, type ViewOverride } from "./geo";
 import { DitherLayer } from "./layers/dither";
 import { GpuDitherLayer } from "./layers/gpu-dither";
 import { createPointer } from "./layers/pointer";
 import { Scrim, type Rect } from "./layers/scrim";
-import { buildRoutePaths, planeAlong, PlaneSystem, samplePath, type Plane, type RoutePath, type Sample } from "./planes";
 import type { MapParams } from "./params";
 import { PlaneSprites } from "./sprites";
+import { createLayout, fitScale, forEachWorldCopy, mercatorY, type Layout, type ViewOverride } from "./geo";
+import { buildRoutePaths, planeAlong, PlaneSystem, samplePath, type Plane, type RoutePath, type Sample } from "./planes";
 
 const PULSE_SECONDS = 1.6;
 
@@ -29,7 +29,6 @@ export interface MapInteraction {
 	drawUnderlay(ctx: CanvasRenderingContext2D, layout: Layout): void;
 }
 
-/** Draws the map onto a canvas; knows nothing about React. `invalidate()` makes the next frame rebuild. */
 export class MapEngine {
 	readonly pointer = createPointer();
 

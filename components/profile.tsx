@@ -6,7 +6,6 @@ import { PastCompanies } from "./past-companies";
 const link =
 	"underline decoration-purple-300/40 underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200";
 
-/** Who this is, top left. Placeholder copy. `data-map-scrim` is what the map darkens behind. */
 export const Profile: React.FC = () => (
 	<div
 		data-map-scrim

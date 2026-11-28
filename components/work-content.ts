@@ -1,10 +1,3 @@
-/**
- * What the hover cards say about each company, beyond what's in the work data: a one-line summary and which projects to
- * link. Keyed by the work data's `orgKey`. The role titles, dates and the full project list still come from
- * `components/work/data.tsx` and `components/project/data.tsx`, so there's one place for those.
- *
- * Placeholder copy, drafted from the longer descriptions in the work data: edit freely.
- */
 export type CompanyBlurb = {
 	/** one sentence, shown under the role */
 	summary: string;
@@ -32,9 +25,6 @@ export const BLURBS: Record<string, CompanyBlurb> = {
 		featured: ["Cobalt", "@ilefa/husky"],
 		dialogFeatured: ["Cobalt", "@ilefa/husky"],
 		more: { label: "more on github", href: "https://github.com/ilefa" },
-	},
-	eyesup: {
-		summary: "a typescript and firebase backend and a react native app, with epic integration.",
 	},
 };
 

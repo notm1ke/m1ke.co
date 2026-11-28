@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-/**
- * True when the main way of pointing is a finger (a phone or tablet), so scrollable things can use the browser's own
- * scrolling there. Borrowed from skywatch (apps/web/hooks/use-has-primary-touch.ts).
- */
 export function useTouchPrimary() {
 	const [isTouchPrimary, setIsTouchPrimary] = useState(false);
 
