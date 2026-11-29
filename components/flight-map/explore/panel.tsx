@@ -20,6 +20,7 @@ import {
 	routesOfCountry,
 } from "./info";
 import { canGoBack, clearFocus, goBack, setFocus, setPreview, type Focus } from "./store";
+import { TailNumber } from "./tail-number";
 
 const ROWS = 12;
 const FLIGHT_ROWS = 16;
@@ -259,7 +260,7 @@ const RoutePanel: React.FC<{ route: number }> = ({ route }) => {
 				{shown.map((flight, i) => (
 					<li key={i} className="flex items-baseline justify-between gap-6">
 						<span>{flight.aircraft ?? "unknown aircraft"}</span>
-						<span className="shrink-0 text-gray-500">{flight.tail}</span>
+						{flight.tail && <TailNumber tail={flight.tail} className={`shrink-0 text-gray-500 ${link}`} />}
 					</li>
 				))}
 			</ul>
