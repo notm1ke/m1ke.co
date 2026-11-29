@@ -330,18 +330,6 @@ const uconnProjects: Project[] = [
 		type: "app",
 		org: "uconn",
 		position: 0,
-		lang: "ts",
-		title: "Git Fragments Scanner",
-		visibility: "internal",
-		brief:
-			"Built out a tool to scan UConn sites for dangling .git directories.",
-		description:
-			"Built out a tool to scan UConn sites for dangling .git directories. This tool is used to detect and alert on sites that have exposed .git directories, which can lead to sensitive information disclosure.",
-	},
-	{
-		type: "app",
-		org: "uconn",
-		position: 0,
 		lang: "py",
 		title: "HTC Logout",
 		visibility: "internal",

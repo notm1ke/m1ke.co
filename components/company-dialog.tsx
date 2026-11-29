@@ -1,24 +1,26 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useId, useRef, useState } from "react";
 import { CompanyLogo } from "./company-logo";
 import { DialogProjects } from "./dialog-projects/dialog-projects";
 import { MorphingDialogClose, MorphingDialogTitle } from "./ui/morphing-dialog";
 import { ScrollArea } from "./ui/scroll-area";
 import { BLURBS } from "./work-content";
-import { lengthOf, month, newestFirst, projectsOfPosition, spanOf } from "./work-helpers";
+import { lengthOf, month, newestFirst, projectsOfPosition, spanOf, yearsOf } from "./work-helpers";
 import { isIrregularEmployment, type ExperienceEntry, type ExperiencePosition } from "~/components/work/data";
 
 const link =
 	"underline decoration-purple-300/40 decoration-dotted underline-offset-4 transition-colors hover:text-purple-200 hover:decoration-purple-200 focus-visible:text-purple-200 focus-visible:outline-none";
 
-const DOT_SIZE = 6;
-const DOT_CENTER = 10;
+const prose = "text-[15px] leading-relaxed text-gray-300 sm:text-base";
 
 const Description: React.FC<{ value: ExperiencePosition["description"] }> = ({ value }) => {
 	if (!value) return null;
 
 	if (Array.isArray(value)) {
 		return (
-			<ul className="mt-2 list-disc space-y-1 pl-4 text-gray-400 marker:text-purple-400/50">
+			<ul className={`mt-4 list-disc space-y-3 pl-5 marker:text-purple-400/60 ${prose}`}>
 				{value.map((line, i) => (
 					<li key={i}>{line}</li>
 				))}
@@ -26,80 +28,164 @@ const Description: React.FC<{ value: ExperiencePosition["description"] }> = ({ v
 		);
 	}
 
-	if (typeof value === "string") return <p className="mt-2 text-gray-400">{value.replaceAll("\t", "")}</p>;
-	return <div className="mt-2 text-gray-400">{value}</div>;
+	if (typeof value === "string") return <p className={`mt-4 ${prose}`}>{value.replaceAll("\t", "")}</p>;
+	return <div className={`mt-4 ${prose}`}>{value}</div>;
+};
+
+type TabsProps = {
+	positions: ExperiencePosition[];
+	selected: number;
+	onSelect: (index: number) => void;
+	idPrefix: string;
+};
+
+const Tabs: React.FC<TabsProps> = ({ positions, selected, onSelect, idPrefix }) => {
+	const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+	const move = (index: number) => {
+		onSelect(index);
+		tabs.current[index]?.focus();
+	};
+
+	const onKeyDown = (event: React.KeyboardEvent) => {
+		const last = positions.length - 1;
+		const next = {
+			ArrowRight: selected === last ? 0 : selected + 1,
+			ArrowLeft: selected === 0 ? last : selected - 1,
+			Home: 0,
+			End: last,
+		}[event.key];
+
+		if (next === undefined) return;
+		event.preventDefault();
+		move(next);
+	};
+
+	return (
+		<div role="tablist" aria-label="roles" onKeyDown={onKeyDown} className="mt-4 flex gap-5">
+			{positions.map((position, index) => {
+				const active = index === selected;
+
+				return (
+					<button
+						key={`${position.title}-${position.start}`}
+						ref={(el) => {
+							tabs.current[index] = el;
+						}}
+						type="button"
+						role="tab"
+						id={`${idPrefix}-tab-${index}`}
+						aria-selected={active}
+						aria-controls={`${idPrefix}-panel-${index}`}
+						tabIndex={active ? 0 : -1}
+						onClick={() => onSelect(index)}
+						className={`-mb-px min-w-0 flex-1 cursor-pointer border-b-2 pb-3 text-left transition-colors focus-visible:outline-none focus-visible:text-purple-200 motion-reduce:transition-none ${
+							active
+								? "border-purple-300 text-gray-100"
+								: "border-transparent text-gray-500 hover:text-gray-300"
+						}`}
+					>
+						<span className="block truncate text-base">{yearsOf(position)}</span>
+						<span className="block truncate text-xs lowercase">{position.title}</span>
+					</button>
+				);
+			})}
+		</div>
+	);
+};
+
+const Panel: React.FC<{
+	entry: ExperienceEntry;
+	position: ExperiencePosition;
+	index: number;
+	active: boolean;
+	showTitle: boolean;
+	idPrefix: string;
+}> = ({ entry, position, index, active, showTitle, idPrefix }) => {
+	const projects = projectsOfPosition(entry, index);
+	const blurb = BLURBS[entry.orgKey ?? ""];
+
+	return (
+		<div
+			role="tabpanel"
+			id={`${idPrefix}-panel-${index}`}
+			aria-labelledby={`${idPrefix}-tab-${index}`}
+			inert={!active}
+			className={`col-start-1 row-start-1 min-w-0 p-5 pb-6 transition-opacity duration-150 motion-reduce:transition-none sm:p-6 ${
+				active ? "opacity-100" : "pointer-events-none opacity-0"
+			}`}
+		>
+			{showTitle && <p className="text-base text-gray-100 lowercase">{position.title}</p>}
+			<p className="text-sm text-gray-400 lowercase">
+				{month(position.start)} – {month(position.end)} · {lengthOf(position)} · {position.location}
+				{isIrregularEmployment(position) && ` · ${position.type.toLowerCase()}`}
+			</p>
+
+			<Description value={position.description} />
+
+			{projects.length > 0 && <DialogProjects projects={projects} featured={blurb?.dialogFeatured} />}
+		</div>
+	);
 };
 
 export const CompanyDialogBody: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	const positions = newestFirst(entry.positions);
-	const blurb = BLURBS[entry.orgKey ?? ""];
+	const [selected, setSelected] = useState(0);
+	const scroller = useRef<HTMLDivElement>(null);
+	const idPrefix = useId();
+	const tabbed = positions.length > 1;
+
+	const select = (index: number) => {
+		setSelected(index);
+		scroller.current?.querySelector('[data-slot="scroll-area-viewport"]')?.scrollTo({ top: 0 });
+	};
 
 	return (
 		<>
 			<ScrollArea
+				ref={scroller}
 				className="shrink-0"
-				style={{ maxHeight: "min(75dvh, calc(100dvh - 2rem))" }}
-				viewportClassName="max-h-[inherit] overscroll-none"
+				style={{ maxHeight: "min(80dvh, calc(100dvh - 2rem))" }}
+				viewportClassName="max-h-[inherit] overscroll-none [&>div]:!block"
 				maskClassName="before:hidden after:from-black"
 			>
-			<header className="sticky top-0 z-10 border-b border-purple-400/15 bg-black p-5 pr-12">
-				<div className="flex items-center gap-3">
-					<CompanyLogo entry={entry} size={32} />
-					<div>
-						<MorphingDialogTitle className="font-semibold text-gray-100 lowercase">
-							{entry.company}
-						</MorphingDialogTitle>
-						<p className="text-xs text-gray-500 lowercase">
-							{spanOf(entry)}
-							{entry.href && (
-								<>
-									{" · "}
-									<a href={entry.href} target="_blank" rel="noreferrer" className={link}>
-										website
-										<ArrowUpRight aria-hidden className="ml-0.5 inline-block size-3 align-middle" />
-									</a>
-								</>
-							)}
-						</p>
+				<header className={`sticky top-0 z-10 border-b border-purple-400/15 bg-black px-5 pt-5 pr-12 sm:px-6 sm:pt-6 ${tabbed ? "" : "pb-5"}`}>
+					<div className="flex items-center gap-3">
+						<CompanyLogo entry={entry} size={36} />
+						<div>
+							<MorphingDialogTitle className="text-lg font-semibold text-gray-100 lowercase">
+								{entry.company}
+							</MorphingDialogTitle>
+							<p className="text-sm text-gray-400 lowercase">
+								{spanOf(entry)}
+								{entry.href && (
+									<>
+										{" · "}
+										<a href={entry.href} target="_blank" rel="noreferrer" className={link}>
+											website
+											<ArrowUpRight aria-hidden className="ml-0.5 inline-block size-3.5 align-middle" />
+										</a>
+									</>
+								)}
+							</p>
+						</div>
 					</div>
-				</div>
-			</header>
 
-				<div className="p-5 text-sm">
-				<ol className="relative space-y-6 pl-5">
-					<span
-						aria-hidden
-						className="absolute left-0 w-px bg-purple-400/25"
-						style={{ top: DOT_CENTER, bottom: 0 }}
-					/>
-					{positions.map((position, index) => {
-						const projects = projectsOfPosition(entry, index);
+					{tabbed && <Tabs positions={positions} selected={selected} onSelect={select} idPrefix={idPrefix} />}
+				</header>
 
-						return (
-							<li key={`${position.title}-${position.start}`} className="relative">
-								<span
-									aria-hidden
-									className="absolute rounded-full bg-purple-300/80"
-									style={{ top: DOT_CENTER - DOT_SIZE / 2, left: `calc(-1.25rem + 0.5px - ${DOT_SIZE / 2}px)`, width: DOT_SIZE, height: DOT_SIZE }}
-								/>
-
-								<p className="text-gray-100 lowercase">
-									{position.title}
-									{isIrregularEmployment(position) && (
-										<span className="ml-2 text-xs text-gray-400">({position.type.toLowerCase()})</span>
-									)}
-								</p>
-								<p className="text-xs text-gray-500 lowercase">
-									{month(position.start)} – {month(position.end)} · {lengthOf(position)} · {position.location}
-								</p>
-
-								<Description value={position.description} />
-
-								{projects.length > 0 && <DialogProjects projects={projects} featured={blurb?.dialogFeatured} />}
-							</li>
-						);
-					})}
-				</ol>
+				<div className="grid grid-cols-1">
+					{positions.map((position, index) => (
+						<Panel
+							key={`${position.title}-${position.start}`}
+							entry={entry}
+							position={position}
+							index={index}
+							active={index === selected}
+							showTitle={!tabbed}
+							idPrefix={idPrefix}
+						/>
+					))}
 				</div>
 			</ScrollArea>
 

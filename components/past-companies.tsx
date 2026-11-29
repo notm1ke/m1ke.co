@@ -136,7 +136,7 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 
 			<MorphingDialogContent
 				backdrop={<DitherBackdrop />}
-				className="relative flex max-h-full w-full max-w-xl flex-col overflow-hidden border border-purple-400/25 bg-black/95 font-mono text-gray-200 shadow-2xl shadow-black/70"
+				className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden border border-purple-400/25 bg-black/95 font-mono text-gray-200 shadow-2xl shadow-black/70"
 			>
 				<CompanyDialogBody entry={entry} />
 			</MorphingDialogContent>

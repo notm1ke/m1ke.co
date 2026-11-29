@@ -27,6 +27,14 @@ export const spanOf = (entry: ExperienceEntry) => {
 	return `${month(positions[positions.length - 1].start)} – ${month(positions[0].end)}`;
 };
 
+/** "2024 – 2026", or just "2023" for a role inside one year. */
+export const yearsOf = ({ start, end }: ExperiencePosition) => {
+	const from = moment(start).year();
+	const to = end ? moment(end).year() : null;
+	if (to === null) return `${from} – present`;
+	return from === to ? `${from}` : `${from} – ${to}`;
+};
+
 /** "1y 8mo", "5mo": a rough length of one role. */
 export const lengthOf = ({ start, end }: ExperiencePosition) => {
 	const months = Math.max(1, moment(end).diff(moment(start), "months"));

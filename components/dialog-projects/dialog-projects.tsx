@@ -88,7 +88,7 @@ const describe = (project: Project) => {
 };
 
 const pill =
-	"inline-flex items-center gap-1.5 rounded border px-1.5 py-0.5 text-xs transition-colors focus-visible:outline-none focus-visible:border-purple-400/50 focus-visible:text-purple-200";
+	"inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-sm transition-colors focus-visible:outline-none focus-visible:border-purple-400/50 focus-visible:text-purple-200";
 
 const PROJECT_PILL = {
 	open: `${pill} cursor-pointer border-purple-400/20 text-gray-300 hover:border-purple-400/50 hover:bg-purple-400/5 hover:text-purple-200`,
@@ -194,18 +194,18 @@ const Featured: React.FC<{ project: Project }> = ({ project }) => {
 			</span>
 			<div className="min-w-0 space-y-1">
 				<div className="flex flex-wrap items-baseline gap-x-2">
-					<span className="text-gray-200">{project.title}</span>
+					<span className="text-base text-gray-100">{project.title}</span>
 					{project.archived && <Tag>archived</Tag>}
 					{project.visibility === "internal" && <Tag>internal</Tag>}
 				</div>
-				<div className="text-xs text-gray-400">{headline}</div>
-				{rest && <div className="line-clamp-5 text-xs text-gray-500">{rest}</div>}
+				<div className="text-sm text-gray-300">{headline}</div>
+				{rest && <div className="line-clamp-5 text-sm text-gray-400">{rest}</div>}
 				{isOpen(project) && (
 					<a
 						href={project.href}
 						target="_blank"
 						rel="noreferrer"
-						className="inline-flex text-xs text-purple-300/70 transition-colors hover:text-purple-200 focus-visible:text-purple-200 focus-visible:outline-none"
+						className="inline-flex text-sm text-purple-300/70 transition-colors hover:text-purple-200 focus-visible:text-purple-200 focus-visible:outline-none"
 					>
 						<SourceLink href={project.href} />
 					</a>
@@ -222,7 +222,7 @@ export const DialogProjects: React.FC<{ projects: Project[]; featured?: string[]
 
 	return (
 		<div className="mt-4">
-			<p className="mb-2 text-xs text-gray-500 lowercase">projects</p>
+			<p className="mb-3 text-sm text-gray-400 lowercase">projects</p>
 
 			{top.length > 0 && (
 				<ul className="space-y-2.5">

@@ -115,7 +115,7 @@ export const WorkExperience: ExperienceEntry[] = [
 	{
 		company: "ILEFA Labs",
 		orgKey: "ilefa",
-		href: "https://ilefa.club",
+		href: "https://ilefa.vercel.app",
 		image: "/logos/ilefa.png",
 		positions: [
 			{
