@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { FlightMap } from "~/components/flight-map";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function NotFound() {
 					<p>this route isn&apos;t on the map. it may have been moved, or it never existed.</p>
 
 					<p>
-						<Link href="/" className={link}>
+						<Link prefetch href="/" className={link}>
 							go back to home
 						</Link>
 					</p>

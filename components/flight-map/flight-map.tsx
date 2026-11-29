@@ -5,17 +5,14 @@ import { MapEngine } from "./engine";
 import { DEFAULT_PARAMS, type MapParams } from "./params";
 
 export type FlightMapProps = {
-	/** draw the dither on the GPU (WebGL 2); `false` forces the CPU version */
+	/** draw the dither on the GPU (WebGL 2); `false` forces the CPU version, which doesn't animate */
 	gpu?: boolean;
-	/** mouse interaction: hover and click the map, drag to pan, scroll to zoom (fine pointers on a wide screen only) */
-	explore?: boolean;
 	/** CSS selector for the content the map darkens behind (a soft vignette); matching elements are tracked as they resize */
 	scrimSelector?: string;
 };
 
 /** The world as a background that planes fly across along `data/routes.json`. It fills its parent, takes no pointer events itself, and listens to the cursor on the whole window. */
 export const FlightMap: React.FC<FlightMapProps> = ({
-	explore = false,
 	gpu = true,
 	scrimSelector = "[data-map-scrim]",
 }) => {
@@ -76,9 +73,11 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 		measureScrim();
 
 		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+		// the CPU dither can't keep up with animation, so without the GPU the map stands still, as it does for reduced motion
 		const applyMotion = () => {
-			engine.setFrozen(reduced.matches);
-			if (reduced.matches) {
+			const still = reduced.matches || !engine.fastBase;
+			engine.setFrozen(still);
+			if (still) {
 				pause();
 				engine.render();
 			} else {
@@ -107,14 +106,13 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 		let disposed = false;
 		let unmountExplore: (() => void) | undefined;
 
-		if (explore) {
-			Promise.all([import("./explore/explore"), import("./explore/params")]).then(([{ Explore }, { exploreParams }]) => {
-				if (disposed) return;
-				const layer = new Explore(engine, container, exploreParams);
-				layer.attach();
-				unmountExplore = () => layer.dispose();
-			});
-		}
+		// mouse interaction: hover and click the map, drag to pan, scroll to zoom (fine pointers on a wide screen only)
+		Promise.all([import("./explore/explore"), import("./explore/params")]).then(([{ Explore }, { exploreParams }]) => {
+			if (disposed) return;
+			const layer = new Explore(engine, container, exploreParams);
+			layer.attach();
+			unmountExplore = () => layer.dispose();
+		});
 
 		return () => {
 			disposed = true;
@@ -129,7 +127,7 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 			engine.dispose();
 			engineRef.current = null;
 		};
-	}, [explore, gpu, scrimSelector]);
+	}, [gpu, scrimSelector]);
 
 	return (
 		<div

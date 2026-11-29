@@ -131,6 +131,8 @@ export class Explore implements MapInteraction {
 	}
 
 	dispose() {
+		cancelAnimationFrame(this.pokeFrame);
+		window.clearTimeout(this.settleTimer);
 		this.cleanups.forEach((cleanup) => cleanup());
 		this.cleanups = [];
 		this.engine.attach(null);
@@ -138,9 +140,27 @@ export class Explore implements MapInteraction {
 		clearFocus();
 	}
 
-	/** Reduced motion: nothing runs a frame loop, so a change has to draw itself. */
+	private pokeFrame = 0;
+
+	/** Reduced motion: nothing runs a frame loop, so a change has to draw itself. Once per frame however many changes came in: a trackpad sends many wheel events per frame, and each draw is a full rebuild. */
 	private poke() {
-		if (this.engine.isFrozen) this.engine.render(0);
+		if (!this.engine.isFrozen || this.pokeFrame) return;
+		this.pokeFrame = requestAnimationFrame(() => {
+			this.pokeFrame = 0;
+			this.engine.render(0);
+		});
+	}
+
+	/** How long the camera has to stay put before the map is drawn at full detail again. */
+	private static readonly SETTLE_MS = 180;
+	private settleAt = 0;
+	private settleTimer = 0;
+
+	/** Without easing nothing is ever `moving`, so a camera that changed this tick is treated as moving for a moment: coarse while it does, then sharp. */
+	private noteCameraChange() {
+		this.settleAt = performance.now() + Explore.SETTLE_MS;
+		window.clearTimeout(this.settleTimer);
+		this.settleTimer = window.setTimeout(() => this.poke(), Explore.SETTLE_MS + 20);
 	}
 
 	private paused = false;
@@ -213,7 +233,10 @@ export class Explore implements MapInteraction {
 		this.camera.maxZoom = params.maxZoom;
 		this.camera.wrapMargin = params.wrapMargin;
 		if (this.camera.target.z === 0 && this.camera.cur.z === 0 && !this.moving) this.camera.reset(frame);
+		const { cur } = this.camera;
+		const { lon, y, z } = cur;
 		this.moving = this.camera.update(frame, dt, params.smoothing, this.snap);
+		if (this.snap && (cur.lon !== lon || cur.y !== y || cur.z !== z)) this.noteCameraChange();
 
 		this.routeExcite.fill(0);
 		const active = this.canHover();
@@ -231,7 +254,9 @@ export class Explore implements MapInteraction {
 
 	coarse() {
 		if (this.engine.fastBase) return 1;
-		return this.enabled && (this.moving || this.drag?.moved) ? Math.max(1, Math.round(this.params.motionCell)) : 1;
+		return this.enabled && (this.moving || this.drag?.moved || performance.now() < this.settleAt)
+			? Math.max(1, Math.round(this.params.motionCell))
+			: 1;
 	}
 
 	pace(plane: Plane, index: number, dt: number) {
