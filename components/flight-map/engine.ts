@@ -77,8 +77,11 @@ export class MapEngine {
 	}
 
 	resize(width: number, height: number, dpr: number) {
-		this.canvas.width = Math.round(width * dpr);
-		this.canvas.height = Math.round(height * dpr);
+		// assigning a canvas's size clears it, even to the same value, which is a black frame until the next draw
+		const w = Math.round(width * dpr);
+		const h = Math.round(height * dpr);
+		if (this.canvas.width !== w) this.canvas.width = w;
+		if (this.canvas.height !== h) this.canvas.height = h;
 		this.layout = createLayout(width, height, dpr, this.params);
 		this.dirty = true;
 	}

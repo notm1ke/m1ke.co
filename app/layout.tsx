@@ -41,13 +41,13 @@ export default function RootLayout({
 			</head>
 			<body
 				className={css(
-					"min-h-screen bg-pattern font-sans antialiased",
+					"h-dvh overflow-hidden overscroll-none bg-pattern font-sans antialiased",
 					sans.variable,
 					mono.variable,
 				)}
 			>
 				<ThemeProvider attribute="class" defaultTheme="dark">
-					<div className="relative flex min-h-screen flex-col font-mono bg-black">
+					<div className="relative flex h-dvh flex-col font-mono bg-black">
 						<div className="flex-1">{children}</div>
 					</div>
 					<OpenPanelComponent

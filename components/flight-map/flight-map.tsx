@@ -49,7 +49,8 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 			if (width === 0 || height === 0) return;
 
 			engine.resize(width, height, Math.min(window.devicePixelRatio || 1, 2));
-			if (engine.isFrozen) engine.render();
+			// drawn now, not on the next frame: the resize has cleared the canvas, and a frame painted in between is black
+			engine.render();
 		};
 
 		const observer = new ResizeObserver(resize);
@@ -133,7 +134,8 @@ export const FlightMap: React.FC<FlightMapProps> = ({
 		<div
 			ref={containerRef}
 			aria-hidden
-			className="pointer-events-none absolute inset-0 overflow-hidden"
+			// the large viewport, so a phone's toolbar sliding away doesn't change the map's size (and rebuild it)
+			className="pointer-events-none absolute inset-x-0 top-0 h-[100lvh] overflow-hidden"
 		>
 			<canvas ref={canvasRef} className="block h-full w-full" />
 		</div>
