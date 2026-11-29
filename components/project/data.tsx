@@ -66,11 +66,11 @@ const wmtProjects: Project[] = [
 		org: "wmt",
 		position: 0,
 		lang: "ts",
-		title: "walmart.com",
+		title: "Walmart.com",
 		visibility: "public",
 		href: "https://walmart.com",
-		brief: "Social carousels on homepage of Walmart.com and infinite-scroll reels page.",
-		description: "Social carousels on homepage of Walmart.com and infinite-scroll reels page based on 100K+ social content catalog.",
+		brief: "Social carousels on the homepage and deals page, plus an infinite-scroll reels feed over 100K+ pieces of social content.",
+		description: "Social carousels on the homepage and deals page, plus an infinite-scroll reels feed over 100K+ pieces of social content. The modules are powered by GCP data pipelines (Dataproc, Hive, Spark, Airflow) that process 100,000+ pieces of social content.",
 	},
 	{
 		type: "web",
@@ -289,7 +289,7 @@ const uconnProjects: Project[] = [
 		visibility: "internal",
 		href: "https://srvmon.its.uconn.edu",
 		brief: "Srvmon is a classroom observability suite for UConn.",
-		description: "Srvmon is a classroom observability suite for UConn. It allows users to view the status of over 400 classrooms across 5 campuses in real-time. Additionally, it provides many other features such as room schedules, occupancy insights, lab utilization metrics, digital signage management, loaner device tracking, security alerting, and more.",
+		description: "Srvmon is a classroom observability suite for UConn. It allows users to monitor the status of over 400 classrooms across 5 campuses in real-time. It provides many other features such as room schedules, occupancy insights, lab utilization metrics, digital signage management, loaner device tracking, security alerting, and more.",
 	},
 	{
 		type: "web",

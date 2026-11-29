@@ -121,7 +121,7 @@ export const WorkExperience: ExperienceEntry[] = [
 			{
 				title: "Founder",
 				type: "Other",
-				description: "I am a founder and full-stack software engineer at ILEFA Labs. I work on websites, open-source libraries, and other projects at the organization.",
+				description: "I founded ILEFA Labs while I was attending UConn. We built hyper-specific tooling around UConn systems such as course search, enrollment tracking, recreation center usage, and many others. At the end of my time at UConn I open sourced everything we worked on - see some examples below, and check out our GitHub for more.",
 				start: "2020-12-01",
 				end: "2024-05-30",
 				location: "Storrs, CT",
@@ -141,21 +141,6 @@ export const WorkExperience: ExperienceEntry[] = [
 				start: "2020-01-01",
 				current: true,
 				location: "Remote"
-			},
-		],
-	},
-	{
-		company: "EyesUp",
-		orgKey: "eyesup",
-		image: "/logos/rosc.png",
-		positions: [
-			{
-				title: "Software Engineer",
-				type: "Contract",
-				description: "Oversaw development team operations and infrastructure planning, as well as used TypeScript and Firebase, to create a scalable cloud backend to ingest mobile application data. Assisted with the creation of a responsive mobile application using React Native. Communicated with Epic to implement secure integration with patient charting services.",
-				start: "2020-12-01",
-				end: "2021-08-01",
-				location: "New York, NY",
 			},
 		],
 	},
