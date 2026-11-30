@@ -175,6 +175,19 @@ export class Camera {
 		);
 	}
 
+	/** Flies to zoom `z` with a place at a point of the screen (the nearest copy of the world to where the camera is). */
+	frameOn(frame: Frame, lon: number, lat: number, z: number, at: { x: number; y: number }) {
+		const scale = this.scaleAt(frame, z);
+		const near = lon + 360 * Math.round((this.cur.lon - lon) / 360);
+
+		this.flyTo(
+			frame,
+			near - (at.x - frame.width / 2) / scale / RAD,
+			mercatorY(lat) - (frame.height / 2 - at.y) / scale,
+			z,
+		);
+	}
+
 	/** The target that frames [[west, south], [east, north]] (east above west) in a region of the box, as a fraction `fill` of it. */
 	fit(
 		frame: Frame,

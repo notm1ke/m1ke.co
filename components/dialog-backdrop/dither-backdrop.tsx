@@ -1,13 +1,22 @@
 "use client";
 
 import { animate, motion, usePresence, useReducedMotion } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hexToRgb } from "../flight-map/color";
 import { bayerMatrix } from "../flight-map/layers/dither";
+import { placeAnchor } from "../flight-map/explore/place";
 import { buildNoise, NOISE_SIZE } from "../flight-map/layers/tone";
 import { backdropParams as params } from "./store";
 
 let sharedNoise: Float32Array | null = null;
+
+/** The window kept clear for the map's marker (where a job was): fully clear inside the inner radius, fully covered past the outer, in CSS pixels. */
+const WINDOW = { inner: 130, outer: 280 };
+
+const smooth = (t: number) => {
+	const x = Math.min(1, Math.max(0, t));
+	return x * x * (3 - 2 * x);
+};
 
 /**
  * The dithered cover behind the company dialog. The page's text isn't pixels, so it can't be re-dithered; instead an ordered
@@ -18,6 +27,13 @@ let sharedNoise: Float32Array | null = null;
 export const DitherBackdrop: React.FC = () => {
 	const reduceMotion = useReducedMotion();
 	const [isPresent, safeToRemove] = usePresence();
+
+	const [anchor, setAnchor] = useState(() => placeAnchor(window.innerWidth, window.innerHeight));
+	useEffect(() => {
+		const onResize = () => setAnchor(placeAnchor(window.innerWidth, window.innerHeight));
+		window.addEventListener("resize", onResize);
+		return () => window.removeEventListener("resize", onResize);
+	}, []);
 
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const progress = useRef(0);
@@ -54,6 +70,7 @@ export const DitherBackdrop: React.FC = () => {
 			canvas.style.height = `${(rows * cell) / dpr}px`;
 			image = ctx.createImageData(cols, rows);
 
+			const hole = placeAnchor(window.innerWidth, window.innerHeight);
 			base = new Float32Array(cols * rows);
 			order = new Float32Array(cols * rows);
 			for (let y = 0; y < rows; y++) {
@@ -61,7 +78,13 @@ export const DitherBackdrop: React.FC = () => {
 				for (let x = 0; x < cols; x++) {
 					const dx = ((x + 0.5) / cols) * 2 - 1;
 					const distance = Math.hypot(dx, dy) / Math.SQRT2;
-					base[y * cols + x] = params.density * (1 + params.falloff * (2 * distance - 1));
+					const clear = hole
+						? smooth(
+								(Math.hypot(((x + 0.5) * cell) / dpr - hole.x, ((y + 0.5) * cell) / dpr - hole.y) - WINDOW.inner) /
+									(WINDOW.outer - WINDOW.inner),
+							)
+						: 1;
+					base[y * cols + x] = params.density * (1 + params.falloff * (2 * distance - 1)) * clear;
 					order[y * cols + x] = distance;
 				}
 			}
@@ -142,6 +165,10 @@ export const DitherBackdrop: React.FC = () => {
 	// blur inside a fading wrapper would pop in at the end. The blur layer animates its own radius and tint instead.
 	const fade = { duration: reduceMotion ? 0 : params.revealDuration };
 	const fadeOut = { duration: reduceMotion ? 0 : params.closeDuration };
+	// the blur and dim leave the same window clear, or the marker would sit under a smear
+	const clearWindow = anchor
+		? `radial-gradient(circle at ${anchor.x}px ${anchor.y}px, transparent ${WINDOW.inner}px, #000 ${WINDOW.outer}px)`
+		: undefined;
 	const off = { backdropFilter: "blur(0px)", WebkitBackdropFilter: "blur(0px)", backgroundColor: "rgba(0, 0, 0, 0)" };
 	const on = {
 		backdropFilter: `blur(${params.blur}px)`,
@@ -153,6 +180,7 @@ export const DitherBackdrop: React.FC = () => {
 		<div className="fixed inset-0 z-50">
 			<motion.div
 				className="absolute inset-0"
+				style={{ maskImage: clearWindow, WebkitMaskImage: clearWindow }}
 				initial={off}
 				animate={on}
 				exit={{ ...off, transition: fadeOut }}

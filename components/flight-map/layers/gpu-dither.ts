@@ -48,7 +48,6 @@ uniform float uStep;
 uniform float uDrift;
 uniform float uZoom;
 uniform vec2 uWorldOffset;
-uniform ivec2 uPhase;
 uniform vec3 uColor;
 uniform float uAlpha;
 uniform float uLandBase;
@@ -93,7 +92,7 @@ void main() {
 
 	float tone = uSeaSwing * noise * (1.0 - coverage) + (uLandBase + uLandSwing * noise) * coverage;
 
-	float threshold = (uBayer[((y + uPhase.y) & (uN - 1)) * uN + ((x + uPhase.x) & (uN - 1))] + 0.5) / uLevels;
+	float threshold = (uBayer[(y & (uN - 1)) * uN + (x & (uN - 1))] + 0.5) / uLevels;
 	// premultiplied, which is what a WebGL canvas composites as
 	color = tone > threshold ? vec4(uColor * uAlpha, uAlpha) : vec4(0.0);
 }`;
@@ -156,9 +155,6 @@ export class GpuDitherLayer {
 	private worldOffset: [number, number] = [0, 0];
 	/** the world's width, in the cells of the default view */
 	private worldWidth = 1;
-	/** how far the dot pattern has been carried along by dragging, in cells (the matrix repeats, so it only matters mod 8) */
-	private phase: [number, number] = [0, 0];
-	private previous: { cx: number; cy: number; a: number } | null = null;
 
 	private coverageDirty = true;
 	private blurRadius = -1;
@@ -240,8 +236,9 @@ export class GpuDitherLayer {
 	}
 
 	/**
-	 * Ties the pattern to the world: the patches are sampled at the pixel's place in the world. The fine dots can't be
-	 * scaled, so drags carry them along (in whole cells) and zooms leave them alone.
+	 * Ties the patches to the world: they're sampled at the pixel's place in the world. The fine dots stay fixed to the screen.
+	 * They were once carried along by drags, but a dot pattern two cells wide moving across the screen flips most of its pixels
+	 * on every frame, which is a flicker.
 	 */
 	private track(layout: Layout, params: MapParams) {
 		const RAD = Math.PI / 180;
@@ -257,14 +254,6 @@ export class GpuDitherLayer {
 		this.zoom = Math.max(1e-3, a / a0);
 		this.worldOffset = [(cx - home.lon * RAD) * a0, (mercatorY(home.lat) - cy) * a0];
 		this.worldWidth = a0 * Math.PI * 2;
-
-		const before = this.previous;
-		if (before && Math.abs(Math.log(a / before.a)) < 1e-4) {
-			// the same scale as last time, so this is a drag; longitude goes the short way round the antimeridian
-			const dx = ((((cx - before.cx + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
-			this.phase = [(this.phase[0] + a * dx) % 64, (this.phase[1] - a * (cy - before.cy)) % 64];
-		}
-		this.previous = { cx, cy, a };
 	}
 
 	isAnimated(params: MapParams) {
@@ -355,7 +344,6 @@ export class GpuDitherLayer {
 		gl.uniform1f(dither.at("uStep"), (NOISE_SIZE * repeats) / this.worldWidth);
 		gl.uniform1f(dither.at("uZoom"), this.zoom);
 		gl.uniform2f(dither.at("uWorldOffset"), this.worldOffset[0], this.worldOffset[1]);
-		gl.uniform2i(dither.at("uPhase"), Math.round(this.phase[0]), Math.round(this.phase[1]));
 		gl.uniform1f(dither.at("uDrift"), time * params.noiseSpeed * 6);
 		gl.uniform3f(dither.at("uColor"), r / 255, g / 255, b / 255);
 		gl.uniform1f(dither.at("uAlpha"), params.landAlpha);

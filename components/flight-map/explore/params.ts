@@ -25,6 +25,10 @@ export type ExploreParams = {
 	/** how much bigger the dither pixels are while the camera moves (1 keeps them the same): coarser is much cheaper to draw */
 	motionCell: number;
 	focusFill: number;
+	/** zoom a place (where a job was) is shown at, relative to the default view */
+	placeZoom: number;
+	/** how fast the camera eases to or from a place, per second (slower than `smoothing`: it's a longer trip) */
+	placeSmoothing: number;
 };
 
 export const DEFAULT_EXPLORE: ExploreParams = {
@@ -44,6 +48,8 @@ export const DEFAULT_EXPLORE: ExploreParams = {
 	smoothing: 10,
 	motionCell: 2,
 	focusFill: 0.8,
+	placeZoom: 6,
+	placeSmoothing: 4,
 };
 
 export const exploreParams: ExploreParams = { ...DEFAULT_EXPLORE };

@@ -1,13 +1,15 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CompanyLogo } from "./company-logo";
 import { DialogProjects } from "./dialog-projects/dialog-projects";
 import { MorphingDialogClose, MorphingDialogTitle } from "./ui/morphing-dialog";
+import { setPlace } from "./flight-map/explore/place";
 import { ScrollArea } from "./ui/scroll-area";
 import { BLURBS } from "./work-content";
 import { lengthOf, month, newestFirst, projectsOfPosition, spanOf, yearsOf } from "./work-helpers";
+import { coordsOf } from "~/components/work/places";
 import { isIrregularEmployment, type ExperienceEntry, type ExperiencePosition } from "~/components/work/data";
 
 const link =
@@ -134,6 +136,15 @@ export const CompanyDialogBody: React.FC<{ entry: ExperienceEntry }> = ({ entry 
 	const scroller = useRef<HTMLDivElement>(null);
 	const idPrefix = useId();
 	const tabbed = positions.length > 1;
+
+	const position = positions[selected];
+	useEffect(() => {
+		const coords = coordsOf(position);
+		setPlace(coords && { lon: coords[0], lat: coords[1], label: position.location.toLowerCase() });
+	}, [position]);
+
+	// separate from the effect above: switching tabs must not clear the place in between, or the map would fly back first
+	useEffect(() => () => setPlace(null), []);
 
 	const select = (index: number) => {
 		setSelected(index);

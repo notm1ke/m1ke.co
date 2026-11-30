@@ -8,11 +8,12 @@ import { forEachWorldCopy, mercatorY, type Layout, type ViewOverride } from "../
 import { bayerMatrix, ditherCell } from "../layers/dither";
 import { DETAIL_SCALE, layoutProjection, setLandDetail } from "../layers/land-mask";
 import { planeAlong, samplePath, type Plane, type Sample } from "../planes";
-import { Camera, frameOf, wrap180, type Frame } from "./camera";
+import { Camera, frameOf, wrap180, type CameraState, type Frame } from "./camera";
 import { countryAt, focusBoundsOf, hasCountryDetail, setCountryDetail, shapeOf } from "./countries";
 import { routesOfAirport, routesOfCountry, VISITED } from "./info";
 import type { ExploreParams } from "./params";
 import { HoverTip } from "./tooltip";
+import { placeAnchor, subscribePlace, type Place } from "./place";
 import { clearFocus, getFocus, getPreview, setFocus, subscribeFocus, subscribePreview, type Focus } from "./store";
 import { hexToRgb } from "../color";
 
@@ -26,6 +27,7 @@ const DRAG_THRESHOLD = 4;
 const AIRPORT_REACH = 11;
 const PLANE_REACH = 16;
 const ARC_REACH = 7;
+const PLACE_PULSE = 2.2;
 
 const smoothstep = (t: number) => {
 	const x = Math.min(1, Math.max(0, t));
@@ -54,6 +56,16 @@ export class Explore implements MapInteraction {
 	private client = { x: 0, y: 0 };
 	private drag: { id: number; x: number; y: number; startX: number; startY: number; moved: boolean } | null = null;
 	private keepCamera = false;
+
+	private place: Place | null = null;
+	/** the place as drawn: it stays after `place` clears, while it fades out */
+	private shown: Place | null = null;
+	private placeFade = 0;
+	/** where the camera was before a place took it, to go back to */
+	private returnTo: CameraState | null = null;
+	/** the camera's easing while it flies to or from a place; it goes back to the usual once it arrives */
+	private flightRate: number | null = null;
+	private fontFamily = "";
 
 	private hover: Hover | null = null;
 	private hoverKey = "";
@@ -118,6 +130,7 @@ export class Explore implements MapInteraction {
 		window.addEventListener("keydown", this.onKeyDown);
 		this.cleanups.push(() => window.removeEventListener("keydown", this.onKeyDown));
 		this.cleanups.push(subscribeFocus(this.onFocus));
+		this.cleanups.push(subscribePlace(this.onPlace));
 		this.cleanups.push(subscribePreview(() => this.poke()));
 
 		this.cleanups.push(() => {
@@ -235,12 +248,20 @@ export class Explore implements MapInteraction {
 		if (this.camera.target.z === 0 && this.camera.cur.z === 0 && !this.moving) this.camera.reset(frame);
 		const { cur } = this.camera;
 		const { lon, y, z } = cur;
-		this.moving = this.camera.update(frame, dt, params.smoothing, this.snap);
+		this.moving = this.camera.update(frame, dt, this.flightRate ?? params.smoothing, this.snap);
+		if (!this.moving) this.flightRate = null;
 		if (this.snap && (cur.lon !== lon || cur.y !== y || cur.z !== z)) this.noteCameraChange();
+
+		this.placeFade += ((this.place ? 1 : 0) - this.placeFade) * this.ease(dt, this.place ? 3 : 8);
+		if (!this.place && this.placeFade < 0.01) {
+			this.placeFade = 0;
+			this.shown = null;
+		}
 
 		this.routeExcite.fill(0);
 		const active = this.canHover();
-		this.hover = active ? this.resolveHover(layout, this.landIsStale(layout)) : null;
+		// a drag keeps what was lit when it began: letting go of it would fade the country out as you pan, and light it again on release
+		this.hover = active ? this.resolveHover(layout, this.landIsStale(layout)) : this.drag?.moved ? this.hover : null;
 
 		const key = keyOf(this.hover);
 		if (key !== this.hoverKey) {
@@ -319,6 +340,7 @@ export class Explore implements MapInteraction {
 	}
 
 	drawUnderlay(ctx: CanvasRenderingContext2D, layout: Layout) {
+		this.drawPlace(ctx, layout);
 		if (this.highlights.size === 0) return;
 
 		const map = this.engine.params;
@@ -656,6 +678,74 @@ export class Explore implements MapInteraction {
 		this.camera.fit(frame, [[west, south], [east, north]], region, this.params.focusFill, this.params.airportMaxZoom);
 	}
 
+	private readonly onPlace = (next: Place | null) => {
+		const { frame } = this;
+		if (!this.enabled || !frame) return;
+
+		if (next) {
+			const anchor = placeAnchor(frame.width, frame.height);
+			if (!anchor) return;
+
+			this.returnTo ??= { ...this.camera.target };
+			this.place = next;
+			this.shown = next;
+			this.flightRate = this.params.placeSmoothing;
+			this.camera.frameOn(frame, next.lon, next.lat, Math.log(this.params.placeZoom), anchor);
+		} else {
+			this.place = null;
+			if (this.returnTo) {
+				const { lon, y, z } = this.returnTo;
+				this.returnTo = null;
+				this.flightRate = this.params.placeSmoothing;
+				this.camera.flyTo(frame, lon, y, z);
+			}
+		}
+		this.poke();
+	};
+
+	private drawPlace(ctx: CanvasRenderingContext2D, layout: Layout) {
+		const place = this.shown;
+		if (!place || this.placeFade < 0.01) return;
+
+		const { dpr } = layout;
+		const { airportColor, planeColor } = this.engine.params;
+		const [x, y] = layout.project(place.lon, place.lat);
+		const fade = this.placeFade;
+		const phase = (this.engine.clock % PLACE_PULSE) / PLACE_PULSE;
+
+		const core = Math.round(6 * dpr);
+		const ring = Math.round((8 + phase * 30) * dpr);
+		const line = Math.max(1, Math.round(dpr));
+
+		this.fontFamily ||= getComputedStyle(this.container).fontFamily;
+		ctx.font = `${Math.round(13 * dpr)}px ${this.fontFamily}`;
+		ctx.textBaseline = "middle";
+		const labelWidth = ctx.measureText(place.label).width / dpr;
+
+		forEachWorldCopy(layout, x, 160, (px) => {
+			const cx = Math.round(px * dpr);
+			const cy = Math.round(y * dpr);
+
+			ctx.strokeStyle = airportColor;
+			ctx.lineWidth = line;
+			ctx.globalAlpha = fade * (1 - phase) * 0.7;
+			ctx.strokeRect(cx - Math.round(ring / 2) + 0.5, cy - Math.round(ring / 2) + 0.5, ring, ring);
+
+			ctx.globalAlpha = fade;
+			ctx.fillStyle = planeColor;
+			ctx.fillRect(cx - Math.round(core / 2), cy - Math.round(core / 2), core, core);
+
+			const right = px + 16 + labelWidth + 12 < layout.width;
+			ctx.textAlign = right ? "left" : "right";
+			ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
+			ctx.shadowBlur = 6 * dpr;
+			ctx.fillText(place.label, cx + (right ? 16 : -16) * dpr, cy);
+			ctx.shadowBlur = 0;
+		});
+
+		ctx.globalAlpha = 1;
+	}
+
 	private readonly onFocus = (next: Focus | null) => {
 		if (next) {
 			this.flyToFocus(next);
@@ -683,6 +773,11 @@ export class Explore implements MapInteraction {
 		this.fade.fill(1);
 		this.add.fill(0);
 		if (this.frame) this.camera.reset(this.frame);
+		this.place = null;
+		this.shown = null;
+		this.placeFade = 0;
+		this.returnTo = null;
+		this.flightRate = null;
 		this.container.style.cursor = "";
 		if (this.tooltip) this.tooltip.style.opacity = "0";
 		this.keepCamera = true;
