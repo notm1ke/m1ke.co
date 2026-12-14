@@ -17,7 +17,10 @@ export const metadata: Metadata = {
 	},
 	description: "engineering @ twocents. love hacking things together and figuring out how stuff works.",
 	icons: {
-		icon: "/favicon.ico",
+		icon: [
+			{ url: "/favicon.ico", sizes: "any" },
+			{ url: "/favicon.svg", type: "image/svg+xml" },
+		],
 		apple: "/apple-touch-icon.png",
 	},
 };
