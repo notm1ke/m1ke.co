@@ -116,7 +116,7 @@ const MorphingDialogContent = ({
 						>
 							<motion.div
 								layoutId={layoutId}
-								className={`pointer-events-auto ${className ?? ""}`}
+								className={`pointer-events-auto outline-none ${className ?? ""}`}
 								style={{ borderRadius: 14 }}
 							>
 								{/* the box is what morphs; what's inside waits until it's most of the way there, so it never stretches */}

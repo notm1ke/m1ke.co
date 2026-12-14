@@ -42,6 +42,7 @@ type TabsProps = {
 };
 
 const Tabs: React.FC<TabsProps> = ({ positions, selected, onSelect, idPrefix }) => {
+	const list = useRef<HTMLDivElement>(null);
 	const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
 	const move = (index: number) => {
@@ -49,22 +50,39 @@ const Tabs: React.FC<TabsProps> = ({ positions, selected, onSelect, idPrefix }) 
 		tabs.current[index]?.focus();
 	};
 
-	const onKeyDown = (event: React.KeyboardEvent) => {
+	const nextFor = (key: string) => {
 		const last = positions.length - 1;
-		const next = {
+		return {
 			ArrowRight: selected === last ? 0 : selected + 1,
 			ArrowLeft: selected === 0 ? last : selected - 1,
 			Home: 0,
 			End: last,
-		}[event.key];
+		}[key];
+	};
 
+	const onKeyDown = (event: React.KeyboardEvent) => {
+		const next = nextFor(event.key);
 		if (next === undefined) return;
 		event.preventDefault();
 		move(next);
 	};
 
+	// the dialog focuses its own box on open (and keeps focus there after clicks on plain content), so the arrows
+	// switch roles from there too; Home/End are left to scroll the content
+	useEffect(() => {
+		const box = list.current?.closest<HTMLElement>('[role="dialog"]');
+		if (!box) return;
+		const handler = (event: KeyboardEvent) => {
+			if (event.target !== box || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+			event.preventDefault();
+			move(nextFor(event.key)!);
+		};
+		box.addEventListener("keydown", handler);
+		return () => box.removeEventListener("keydown", handler);
+	});
+
 	return (
-		<div role="tablist" aria-label="roles" onKeyDown={onKeyDown} className="mt-4 flex gap-5">
+		<div ref={list} role="tablist" aria-label="roles" onKeyDown={onKeyDown} className="mt-4 flex gap-5">
 			{positions.map((position, index) => {
 				const active = index === selected;
 
