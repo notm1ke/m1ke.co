@@ -1,11 +1,11 @@
 "use client";
 
-import { geoDistance } from "d3-geo";
 import type { Camera, Hit, LonLat } from "dither-maps";
 import { countryFocus, type ScrimLayer } from "dither-maps/features";
 import {
 	Beacons,
 	Countries,
+	Devtools,
 	DitherMap,
 	Flights,
 	Scrim,
@@ -75,6 +75,17 @@ const litRoutes = (hover: TipTarget | null, preview: number | null, focus: Focus
 	if (focus?.kind === "country") return { routes: routesOfCountry(focus.name), glow: GLOW * 0.7 };
 	return null;
 };
+
+/** Great-circle angle between two places, radians. */
+const angleBetween = ([lon1, lat1]: LonLat, [lon2, lat2]: LonLat) => {
+	const rad = Math.PI / 180;
+	const a =
+		Math.sin(((lat2 - lat1) * rad) / 2) ** 2 +
+		Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(((lon2 - lon1) * rad) / 2) ** 2;
+	return 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+};
+
+const showDevtools = process.env.NEXT_PUBLIC_VERCEL_ENV !== "production";
 
 /** A dialog over the page pauses the map, nothing more: the camera and the focus stay where they were. */
 const dialogOpen = () => Boolean(document.querySelector('[role="dialog"]'));
@@ -146,7 +157,7 @@ export const FlightMap: React.FC<FlightMapProps> = ({ gpu = true, scrimSelector 
 					(routesOfAirport[next.iata] ?? []).map((i) => (ROUTES[i].from === next.iata ? ROUTES[i].to : ROUTES[i].from)),
 				);
 				others.delete(next.iata);
-				bring([here, ...[...others].map(lonLat).filter((point) => geoDistance(here, point) <= reach)]);
+				bring([here, ...[...others].map(lonLat).filter((point) => angleBetween(here, point) <= reach)]);
 			} else {
 				const points = countryFocus(next.name, airportsOfCountry(next.name).map(lonLat));
 				if (points) map.fitBounds(points, { fill: 0.8, maxZoom: 10, padding: FRAME_PADDING, ...SMOOTH });
@@ -296,6 +307,7 @@ export const FlightMap: React.FC<FlightMapProps> = ({ gpu = true, scrimSelector 
 					return target && <HoverTip target={target} />;
 				}}
 			</Tooltip>
+			{showDevtools && <Devtools corner="top-right" />}
 		</DitherMap>
 	);
 };
