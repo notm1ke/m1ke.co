@@ -9,7 +9,7 @@ const link =
 export const Profile: React.FC = () => (
 	<div
 		data-map-scrim
-		className="pointer-events-none flex max-w-md flex-col gap-8 text-sm leading-relaxed text-gray-200 lowercase [text-shadow:0_0_14px_rgb(0_0_0/0.9)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
+		className="pointer-events-none flex max-w-lg flex-col gap-8 text-sm leading-relaxed text-gray-200 lowercase [text-shadow:0_0_14px_rgb(0_0_0/0.9)] [&_a]:pointer-events-auto [&_button]:pointer-events-auto"
 	>
 		<header className="flex items-center gap-4">
 			<Image
@@ -38,7 +38,10 @@ export const Profile: React.FC = () => (
 				. working on{" "}
 				<a href="https://skies.now" className={link}>
 					skywatch
-				</a>{" "}
+				</a>,{" "}
+				<a href="https://dither-maps.m1ke.co" className={link}>
+					dither-maps
+				</a>,{" "}
 				and other side projects in my free time.
 			</p>
 		</section>

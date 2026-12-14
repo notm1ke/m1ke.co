@@ -2,13 +2,9 @@
 
 import { animate, motion, usePresence, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { hexToRgb } from "../flight-map/color";
-import { bayerMatrix } from "../flight-map/layers/dither";
+import { bayerMatrix, hexToRgb, NOISE_SIZE, sharedNoise } from "dither-maps";
 import { placeAnchor } from "../flight-map/explore/place";
-import { buildNoise, NOISE_SIZE } from "../flight-map/layers/tone";
 import { backdropParams as params } from "./store";
-
-let sharedNoise: Float32Array | null = null;
 
 /** The window kept clear for the map's marker (where a job was): fully clear inside the inner radius, fully covered past the outer, in CSS pixels. */
 const WINDOW = { inner: 130, outer: 280 };
@@ -44,7 +40,7 @@ export const DitherBackdrop: React.FC = () => {
 		if (!canvas) return;
 
 		const ctx = canvas.getContext("2d")!;
-		const noise = (sharedNoise ??= buildNoise());
+		const noise = sharedNoise();
 		const matrix = bayerMatrix(params.bayer);
 		const n = params.bayer;
 		const levels = n * n;

@@ -88,6 +88,9 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 	// dismissing it ~100ms before the click that opens the dialog, so the card has to know from the press.
 	const [pressing, setPressing] = useState(false);
 	const trigger = useRef<HTMLButtonElement>(null);
+	// from the dialog closing until the name loses focus or the pointer moves over it: the focus Radix hands back on
+	// close (keyboard focus after Escape) and a cursor still resting where the click was aren't someone reaching for it
+	const returned = useRef<{ x: number; y: number } | null>(null);
 
 	return (
 		<MorphingDialog
@@ -95,7 +98,10 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 			onOpenChange={(next) => {
 				setDialogOpen(next);
 				if (next) setHoverOpen(false);
-				else setPressing(false);
+				else {
+					setPressing(false);
+					returned.current = { x: -1, y: -1 };
+				}
 			}}
 		>
 			<HoverCard
@@ -104,7 +110,7 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 					// Closing the dialog returns focus to the name, which Radix takes as a reason to open the card: only open it for a
 					// name that's hovered or keyboard-focused (a focus after a mouse click isn't `:focus-visible`).
 					const el = trigger.current;
-					if (next && !(el?.matches(":hover") || el?.matches(":focus-visible"))) return;
+					if (next && (returned.current || !(el?.matches(":hover") || el?.matches(":focus-visible")))) return;
 					setHoverOpen(next);
 				}}
 				openDelay={80}
@@ -116,6 +122,19 @@ const PastCompany: React.FC<{ entry: ExperienceEntry }> = ({ entry }) => {
 						className={link}
 						onPointerDown={() => setPressing(true)}
 						onPointerLeave={() => setPressing(false)}
+						onBlur={() => {
+							returned.current = null;
+						}}
+						onPointerMove={(event) => {
+							const at = returned.current;
+							if (!at) return;
+							// the first move only marks where the pointer is: the browser can send one when the dialog leaves
+							if (at.x < 0) returned.current = { x: event.clientX, y: event.clientY };
+							else if (at.x !== event.clientX || at.y !== event.clientY) {
+								returned.current = null;
+								setHoverOpen(true);
+							}
+						}}
 					>{entry.company}</MorphingDialogTrigger>
 				</HoverCardTrigger>
 
